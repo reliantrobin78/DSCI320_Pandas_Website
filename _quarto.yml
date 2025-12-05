@@ -1,0 +1,88 @@
+project:
+  type: website
+  output-dir: docs
+  # The 'render' section below fixes the "stuck" issue by ignoring the big analysis files
+  render:
+    - index.qmd
+    - report/final_report.md
+    - analysis/**/notebook/*.ipynb  
+
+website:
+  title: "Parkinson's Telemonitoring"
+  navbar:
+    background: primary
+    left:
+      - text: "Home"
+        icon: house-door-fill
+        href: index.qmd
+      - text: "Report"
+        icon: journal-richtext
+        href: report/final_report.md
+        
+      # --- MEMBER MENUS ---
+      - text: "Rohan"
+        icon: person-circle
+        menu:
+          - text: "View 1"
+            href: analysis/Rohan/notebook/view1.ipynb
+          - text: "View 2"
+            href: analysis/Rohan/notebook/view2.ipynb
+          - text: "View 3"
+            href: analysis/Rohan/notebook/view3.ipynb
+          - text: "Design Sketches (PDF)"
+            icon: file-earmark-pdf
+            href: analysis/Rohan/notebook/novelviz.pdf
+
+      - text: "Zhanerke"
+        icon: person-circle
+        menu:
+          - text: "View 1"
+            href: analysis/Zhanerke/notebook/view1.ipynb
+          - text: "View 2"
+            href: analysis/Zhanerke/notebook/view2.ipynb
+          - text: "View 3"
+            href: analysis/Zhanerke/notebook/view3.ipynb
+          - text: "Design Sketches (PDF)"
+            icon: file-earmark-pdf
+            href: analysis/Zhanerke/notebook/novelviz.pdf
+
+      - text: "Jibek"
+        icon: person-circle
+        menu:
+          - text: "View 1"
+            href: analysis/Jibek/notebook/view1.ipynb
+          - text: "View 2"
+            href: analysis/Jibek/notebook/view2.ipynb
+          - text: "View 3"
+            href: analysis/Jibek/notebook/view3.ipynb
+          - text: "Design Sketches (PDF)"
+            icon: file-earmark-pdf
+            href: analysis/Jibek/notebook/novelviz.pdf
+
+      - text: "Drishti"
+        icon: person-circle
+        menu:
+          - text: "View 1"
+            href: analysis/Drishti/notebook/view1.ipynb
+          - text: "View 2"
+            href: analysis/Drishti/notebook/view2.ipynb
+          - text: "View 3"
+            href: analysis/Drishti/notebook/view3.ipynb
+          - text: "Design Sketches (PDF)"
+            icon: file-earmark-pdf
+            href: analysis/Drishti/notebook/novelviz.pdf
+
+    right:
+      - icon: github
+        href: https://github.com/YOUR_USERNAME/REPO_NAME
+        aria-label: GitHub
+
+format:
+  html:
+    theme: cosmo       # Light mode only
+    toc: true
+    css: styles.css    # Optional custom CSS
+
+execute:
+  echo: false          # Hides all code
+  warning: false       # Hides warnings

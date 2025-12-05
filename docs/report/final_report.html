@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>final_report – Parkinson's Telemonitoring</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-029b10fc0dc652dab2ec1ac156c1a037.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Parkinson’s Telemonitoring</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> <i class="bi bi-house-door-fill" role="img">
+</i> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../report/final_report.html" aria-current="page"> <i class="bi bi-journal-richtext" role="img">
+</i> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-rohan" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle" role="img">
+</i> 
+ <span class="menu-text">Rohan</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-rohan">    
+        <li>
+    <a class="dropdown-item" href="../analysis/Rohan/notebook/view1.html">
+ <span class="dropdown-text">View 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Rohan/notebook/view2.html">
+ <span class="dropdown-text">View 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Rohan/notebook/view3.html">
+ <span class="dropdown-text">View 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Rohan/notebook/novelviz.pdf"><i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="dropdown-text">Design Sketches (PDF)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-zhanerke" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle" role="img">
+</i> 
+ <span class="menu-text">Zhanerke</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-zhanerke">    
+        <li>
+    <a class="dropdown-item" href="../analysis/Zhanerke/notebook/view1.html">
+ <span class="dropdown-text">View 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Zhanerke/notebook/view2.html">
+ <span class="dropdown-text">View 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Zhanerke/notebook/view3.html">
+ <span class="dropdown-text">View 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Zhanerke/notebook/novelviz.pdf"><i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="dropdown-text">Design Sketches (PDF)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-jibek" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle" role="img">
+</i> 
+ <span class="menu-text">Jibek</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-jibek">    
+        <li>
+    <a class="dropdown-item" href="../analysis/Jibek/notebook/view1.html">
+ <span class="dropdown-text">View 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Jibek/notebook/view2.html">
+ <span class="dropdown-text">View 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Jibek/notebook/view3.html">
+ <span class="dropdown-text">View 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Jibek/notebook/novelviz.pdf"><i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="dropdown-text">Design Sketches (PDF)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-drishti" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle" role="img">
+</i> 
+ <span class="menu-text">Drishti</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-drishti">    
+        <li>
+    <a class="dropdown-item" href="../analysis/Drishti/notebook/view1.html">
+ <span class="dropdown-text">View 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Drishti/notebook/view2.html">
+ <span class="dropdown-text">View 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Drishti/notebook/view3.html">
+ <span class="dropdown-text">View 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/Drishti/notebook/novelviz.pdf"><i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="dropdown-text">Design Sketches (PDF)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/YOUR_USERNAME/REPO_NAME"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#parkinsons-disease-voice-telemonitoring-dataset" id="toc-parkinsons-disease-voice-telemonitoring-dataset" class="nav-link active" data-scroll-target="#parkinsons-disease-voice-telemonitoring-dataset">Parkinson’s Disease Voice Telemonitoring Dataset</a>
+  <ul class="collapse">
+  <li><a href="#audience" id="toc-audience" class="nav-link" data-scroll-target="#audience">Audience</a></li>
+  <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset">Dataset</a></li>
+  <li><a href="#general-takeaways" id="toc-general-takeaways" class="nav-link" data-scroll-target="#general-takeaways">General Takeaways</a></li>
+  </ul></li>
+  <li><a href="#project-goal" id="toc-project-goal" class="nav-link" data-scroll-target="#project-goal">Project Goal</a></li>
+  <li><a href="#drishti-aggarwal" id="toc-drishti-aggarwal" class="nav-link" data-scroll-target="#drishti-aggarwal">Drishti Aggarwal</a>
+  <ul class="collapse">
+  <li><a href="#inquiry-theme-statement" id="toc-inquiry-theme-statement" class="nav-link" data-scroll-target="#inquiry-theme-statement">Inquiry Theme Statement</a>
+  <ul class="collapse">
+  <li><a href="#view-1" id="toc-view-1" class="nav-link" data-scroll-target="#view-1">View 1</a></li>
+  </ul></li>
+  <li><a href="#directional-view-voice-irregularity-features-and-motor-severity-score" id="toc-directional-view-voice-irregularity-features-and-motor-severity-score" class="nav-link" data-scroll-target="#directional-view-voice-irregularity-features-and-motor-severity-score">Directional View: Voice Irregularity Features and Motor Severity Score</a></li>
+  <li><a href="#marks-and-channels" id="toc-marks-and-channels" class="nav-link" data-scroll-target="#marks-and-channels">Marks and Channels</a></li>
+  <li><a href="#interactions-dmi-bidirectional-linking" id="toc-interactions-dmi-bidirectional-linking" class="nav-link" data-scroll-target="#interactions-dmi-bidirectional-linking">Interactions (DMI + Bidirectional Linking)</a></li>
+  <li><a href="#critique-of-view-1" id="toc-critique-of-view-1" class="nav-link" data-scroll-target="#critique-of-view-1">Critique of View 1</a></li>
+  <li><a href="#view-2" id="toc-view-2" class="nav-link" data-scroll-target="#view-2">View 2</a></li>
+  <li><a href="#severity-group-comparison-signal-predictability-noise-harmonics-ratio" id="toc-severity-group-comparison-signal-predictability-noise-harmonics-ratio" class="nav-link" data-scroll-target="#severity-group-comparison-signal-predictability-noise-harmonics-ratio">Severity Group Comparison: Signal Predictability × Noise Harmonics Ratio</a></li>
+  <li><a href="#questions-this-view-answers" id="toc-questions-this-view-answers" class="nav-link" data-scroll-target="#questions-this-view-answers">Questions This View Answers</a></li>
+  <li><a href="#low-level-tasks" id="toc-low-level-tasks" class="nav-link" data-scroll-target="#low-level-tasks">Low-Level Tasks</a></li>
+  <li><a href="#marks-and-channels-1" id="toc-marks-and-channels-1" class="nav-link" data-scroll-target="#marks-and-channels-1">Marks and Channels</a></li>
+  <li><a href="#interactions" id="toc-interactions" class="nav-link" data-scroll-target="#interactions">Interactions</a></li>
+  <li><a href="#how-they-support-tasks" id="toc-how-they-support-tasks" class="nav-link" data-scroll-target="#how-they-support-tasks">How They Support Tasks</a></li>
+  <li><a href="#critique-of-view-2" id="toc-critique-of-view-2" class="nav-link" data-scroll-target="#critique-of-view-2">Critique of View 2</a></li>
+  <li><a href="#view-3" id="toc-view-3" class="nav-link" data-scroll-target="#view-3">View 3</a></li>
+  <li><a href="#age-filtered-dmi-linked-scatterplots-pitch-variability-amplitude-variability-and-pitch-variability-signal-predictability" id="toc-age-filtered-dmi-linked-scatterplots-pitch-variability-amplitude-variability-and-pitch-variability-signal-predictability" class="nav-link" data-scroll-target="#age-filtered-dmi-linked-scatterplots-pitch-variability-amplitude-variability-and-pitch-variability-signal-predictability">Age-Filtered, DMI-Linked Scatterplots: Pitch Variability × Amplitude Variability and Pitch Variability × Signal Predictability</a></li>
+  <li><a href="#questions-this-view-answers-1" id="toc-questions-this-view-answers-1" class="nav-link" data-scroll-target="#questions-this-view-answers-1">Questions This View Answers</a></li>
+  <li><a href="#low-level-tasks-1" id="toc-low-level-tasks-1" class="nav-link" data-scroll-target="#low-level-tasks-1">Low-Level Tasks</a></li>
+  <li><a href="#marks-and-channels-2" id="toc-marks-and-channels-2" class="nav-link" data-scroll-target="#marks-and-channels-2">Marks and Channels</a></li>
+  <li><a href="#why-these-choices" id="toc-why-these-choices" class="nav-link" data-scroll-target="#why-these-choices">Why These Choices</a></li>
+  <li><a href="#interactions-1" id="toc-interactions-1" class="nav-link" data-scroll-target="#interactions-1">Interactions</a></li>
+  <li><a href="#how-they-support-tasks-1" id="toc-how-they-support-tasks-1" class="nav-link" data-scroll-target="#how-they-support-tasks-1">How They Support Tasks</a></li>
+  <li><a href="#critique-of-view-3" id="toc-critique-of-view-3" class="nav-link" data-scroll-target="#critique-of-view-3">Critique of View 3</a></li>
+  <li><a href="#individual-summary" id="toc-individual-summary" class="nav-link" data-scroll-target="#individual-summary">Individual Summary</a></li>
+  </ul></li>
+  <li><a href="#rohan-agarwal" id="toc-rohan-agarwal" class="nav-link" data-scroll-target="#rohan-agarwal">Rohan Agarwal</a>
+  <ul class="collapse">
+  <li><a href="#inquiry-theme-statement-1" id="toc-inquiry-theme-statement-1" class="nav-link" data-scroll-target="#inquiry-theme-statement-1">Inquiry Theme Statement</a></li>
+  <li><a href="#advanced-data-wrangling-explanation" id="toc-advanced-data-wrangling-explanation" class="nav-link" data-scroll-target="#advanced-data-wrangling-explanation">Advanced Data Wrangling Explanation</a></li>
+  <li><a href="#view-1-patient-voice-fingerprints-and-clinical-progression" id="toc-view-1-patient-voice-fingerprints-and-clinical-progression" class="nav-link" data-scroll-target="#view-1-patient-voice-fingerprints-and-clinical-progression">View 1: Patient Voice Fingerprints and Clinical Progression</a>
+  <ul class="collapse">
+  <li><a href="#directional-view" id="toc-directional-view" class="nav-link" data-scroll-target="#directional-view">Directional View</a></li>
+  <li><a href="#questions-and-low-level-tasks-stasko" id="toc-questions-and-low-level-tasks-stasko" class="nav-link" data-scroll-target="#questions-and-low-level-tasks-stasko">Questions and Low-Level Tasks (Stasko)</a></li>
+  <li><a href="#describe-channels-and-encoding" id="toc-describe-channels-and-encoding" class="nav-link" data-scroll-target="#describe-channels-and-encoding">Describe Channels and Encoding</a></li>
+  <li><a href="#describe-interaction" id="toc-describe-interaction" class="nav-link" data-scroll-target="#describe-interaction">Describe Interaction</a></li>
+  <li><a href="#critique-of-the-view" id="toc-critique-of-the-view" class="nav-link" data-scroll-target="#critique-of-the-view">Critique of the View</a></li>
+  </ul></li>
+  <li><a href="#view-2-demographic-and-voice-feature-relationships-with-disease-severity" id="toc-view-2-demographic-and-voice-feature-relationships-with-disease-severity" class="nav-link" data-scroll-target="#view-2-demographic-and-voice-feature-relationships-with-disease-severity">View 2: Demographic and Voice Feature Relationships with Disease Severity</a>
+  <ul class="collapse">
+  <li><a href="#directional-view-1" id="toc-directional-view-1" class="nav-link" data-scroll-target="#directional-view-1">Directional View</a></li>
+  <li><a href="#questions-and-low-level-tasks-stasko-1" id="toc-questions-and-low-level-tasks-stasko-1" class="nav-link" data-scroll-target="#questions-and-low-level-tasks-stasko-1">Questions and Low-Level Tasks (Stasko)</a></li>
+  <li><a href="#describe-channels-and-encoding-1" id="toc-describe-channels-and-encoding-1" class="nav-link" data-scroll-target="#describe-channels-and-encoding-1">Describe Channels and Encoding</a></li>
+  <li><a href="#describe-interaction-1" id="toc-describe-interaction-1" class="nav-link" data-scroll-target="#describe-interaction-1">Describe Interaction</a></li>
+  <li><a href="#critique-of-the-view-1" id="toc-critique-of-the-view-1" class="nav-link" data-scroll-target="#critique-of-the-view-1">Critique of the View</a></li>
+  </ul></li>
+  <li><a href="#view-3-voice-based-patient-subtypes-and-severity-patterns" id="toc-view-3-voice-based-patient-subtypes-and-severity-patterns" class="nav-link" data-scroll-target="#view-3-voice-based-patient-subtypes-and-severity-patterns">View 3: Voice-Based Patient Subtypes and Severity Patterns</a>
+  <ul class="collapse">
+  <li><a href="#directional-view-2" id="toc-directional-view-2" class="nav-link" data-scroll-target="#directional-view-2">Directional View</a></li>
+  <li><a href="#questions-and-low-level-tasks-stasko-2" id="toc-questions-and-low-level-tasks-stasko-2" class="nav-link" data-scroll-target="#questions-and-low-level-tasks-stasko-2">Questions and Low-Level Tasks (Stasko)</a></li>
+  <li><a href="#describe-channels-and-encoding-2" id="toc-describe-channels-and-encoding-2" class="nav-link" data-scroll-target="#describe-channels-and-encoding-2">Describe Channels and Encoding</a></li>
+  <li><a href="#describe-interaction-2" id="toc-describe-interaction-2" class="nav-link" data-scroll-target="#describe-interaction-2">Describe Interaction</a></li>
+  <li><a href="#critique-of-the-view-2" id="toc-critique-of-the-view-2" class="nav-link" data-scroll-target="#critique-of-the-view-2">Critique of the View</a></li>
+  </ul></li>
+  <li><a href="#individual-summary-1" id="toc-individual-summary-1" class="nav-link" data-scroll-target="#individual-summary-1">Individual Summary</a></li>
+  </ul></li>
+  <li><a href="#jibek-dzhunusova" id="toc-jibek-dzhunusova" class="nav-link" data-scroll-target="#jibek-dzhunusova">Jibek Dzhunusova</a>
+  <ul class="collapse">
+  <li><a href="#inquiry-theme-statement-investigating-how-voice-biomarkers-vary-over-time-within-patients" id="toc-inquiry-theme-statement-investigating-how-voice-biomarkers-vary-over-time-within-patients" class="nav-link" data-scroll-target="#inquiry-theme-statement-investigating-how-voice-biomarkers-vary-over-time-within-patients">Inquiry Theme Statement: Investigating How Voice Biomarkers Vary Over Time within Patients</a></li>
+  <li><a href="#advanced-data-wrangling-explanation-1" id="toc-advanced-data-wrangling-explanation-1" class="nav-link" data-scroll-target="#advanced-data-wrangling-explanation-1">Advanced Data Wrangling Explanation</a></li>
+  <li><a href="#view-1-time-series-plot-of-jitter-and-shimmerdb" id="toc-view-1-time-series-plot-of-jitter-and-shimmerdb" class="nav-link" data-scroll-target="#view-1-time-series-plot-of-jitter-and-shimmerdb">View 1: Time-Series Plot of Jitter(%) and Shimmer(dB)</a></li>
+  <li><a href="#view-2-violin-plot-of-updrs-voice-variability-for-selected-patients" id="toc-view-2-violin-plot-of-updrs-voice-variability-for-selected-patients" class="nav-link" data-scroll-target="#view-2-violin-plot-of-updrs-voice-variability-for-selected-patients">View 2: Violin Plot of UPDRS / Voice Variability for Selected Patients</a></li>
+  <li><a href="#view-3-scatter-plots-of-updrs-dfa-age-groups-and-recording-count" id="toc-view-3-scatter-plots-of-updrs-dfa-age-groups-and-recording-count" class="nav-link" data-scroll-target="#view-3-scatter-plots-of-updrs-dfa-age-groups-and-recording-count">View 3: Scatter Plots of UPDRS, DFA, Age Groups, and Recording Count</a></li>
+  <li><a href="#individual-summary-2" id="toc-individual-summary-2" class="nav-link" data-scroll-target="#individual-summary-2">Individual Summary</a></li>
+  </ul></li>
+  <li><a href="#zhanerke-zhumash" id="toc-zhanerke-zhumash" class="nav-link" data-scroll-target="#zhanerke-zhumash">Zhanerke Zhumash</a>
+  <ul class="collapse">
+  <li><a href="#inquiry-theme" id="toc-inquiry-theme" class="nav-link" data-scroll-target="#inquiry-theme">Inquiry Theme</a></li>
+  <li><a href="#advanced-data-wrangling-explanation-2" id="toc-advanced-data-wrangling-explanation-2" class="nav-link" data-scroll-target="#advanced-data-wrangling-explanation-2">Advanced Data Wrangling Explanation</a></li>
+  <li><a href="#view-1-temporal-patterns-of-voice-irregularity-across-demographic-groups" id="toc-view-1-temporal-patterns-of-voice-irregularity-across-demographic-groups" class="nav-link" data-scroll-target="#view-1-temporal-patterns-of-voice-irregularity-across-demographic-groups">View 1: Temporal Patterns of Voice Irregularity Across Demographic Groups</a>
+  <ul class="collapse">
+  <li><a href="#questions-stasko" id="toc-questions-stasko" class="nav-link" data-scroll-target="#questions-stasko">Questions (Stasko)</a></li>
+  <li><a href="#low-level-tasks-2" id="toc-low-level-tasks-2" class="nav-link" data-scroll-target="#low-level-tasks-2">Low-Level Tasks</a></li>
+  <li><a href="#channels-and-encoding" id="toc-channels-and-encoding" class="nav-link" data-scroll-target="#channels-and-encoding">Channels and Encoding</a></li>
+  <li><a href="#interactions-dmi-bi-directional" id="toc-interactions-dmi-bi-directional" class="nav-link" data-scroll-target="#interactions-dmi-bi-directional">Interactions (DMI + Bi-directional)</a></li>
+  <li><a href="#critique-of-the-view-3" id="toc-critique-of-the-view-3" class="nav-link" data-scroll-target="#critique-of-the-view-3">Critique of the View</a></li>
+  </ul></li>
+  <li><a href="#view-2-demographic-differences-in-motor-severity-and-voice-features" id="toc-view-2-demographic-differences-in-motor-severity-and-voice-features" class="nav-link" data-scroll-target="#view-2-demographic-differences-in-motor-severity-and-voice-features">View 2: Demographic Differences in Motor Severity and Voice Features</a>
+  <ul class="collapse">
+  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions">Questions</a></li>
+  <li><a href="#low-level-tasks-3" id="toc-low-level-tasks-3" class="nav-link" data-scroll-target="#low-level-tasks-3">Low-Level Tasks</a></li>
+  <li><a href="#channels-encoding" id="toc-channels-encoding" class="nav-link" data-scroll-target="#channels-encoding">Channels + Encoding</a></li>
+  <li><a href="#interactions-dmi-bi-directional-1" id="toc-interactions-dmi-bi-directional-1" class="nav-link" data-scroll-target="#interactions-dmi-bi-directional-1">Interactions (DMI + Bi-Directional)</a></li>
+  <li><a href="#critique" id="toc-critique" class="nav-link" data-scroll-target="#critique">Critique</a></li>
+  </ul></li>
+  <li><a href="#view-3-between-patient-variability-in-voice-features-and-severity" id="toc-view-3-between-patient-variability-in-voice-features-and-severity" class="nav-link" data-scroll-target="#view-3-between-patient-variability-in-voice-features-and-severity">View 3: Between-Patient Variability in Voice Features and Severity</a>
+  <ul class="collapse">
+  <li><a href="#analytic-question" id="toc-analytic-question" class="nav-link" data-scroll-target="#analytic-question">Analytic Question</a></li>
+  <li><a href="#low-level-tasks-4" id="toc-low-level-tasks-4" class="nav-link" data-scroll-target="#low-level-tasks-4">Low-Level Tasks</a></li>
+  <li><a href="#channels-encodings" id="toc-channels-encodings" class="nav-link" data-scroll-target="#channels-encodings">Channels + Encodings</a></li>
+  <li><a href="#interactions-dmi" id="toc-interactions-dmi" class="nav-link" data-scroll-target="#interactions-dmi">Interactions (DMI)</a></li>
+  <li><a href="#critique-1" id="toc-critique-1" class="nav-link" data-scroll-target="#critique-1">Critique</a></li>
+  </ul></li>
+  <li><a href="#individual-summary-3" id="toc-individual-summary-3" class="nav-link" data-scroll-target="#individual-summary-3">Individual Summary</a></li>
+  <li><a href="#final-summary-group-summary-of-project-deliverable" id="toc-final-summary-group-summary-of-project-deliverable" class="nav-link" data-scroll-target="#final-summary-group-summary-of-project-deliverable">Final Summary: Group Summary of Project Deliverable</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="parkinsons-disease-voice-telemonitoring-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="parkinsons-disease-voice-telemonitoring-dataset">Parkinson’s Disease Voice Telemonitoring Dataset</h2>
+<section id="audience" class="level3">
+<h3 class="anchored" data-anchor-id="audience">Audience</h3>
+<p>The intended audience for this dashboard includes medical researchers, data scientists, and health-technology professionals working with digital biomarkers and telemonitoring systems. This phase of the project is designed for users who are comfortable with interactive data visualizations and want to explore how acoustic voice features relate to Parkinson’s disease severity. Because the dashboard uses linked brushing, programmatic filtering, and coordinated multiple views, it is also suitable for a data-science audience interested in multivariate visual analysis.</p>
+</section>
+<section id="dataset" class="level3">
+<h3 class="anchored" data-anchor-id="dataset">Dataset</h3>
+<p>The dataset comes from a longitudinal Parkinson’s telemonitoring study and contains approximately <strong>5,900 sustained vowel recordings</strong> from <strong>42 patients</strong>. A telemonitoring device automatically extracted a set of acoustic features that quantify variability in frequency, amplitude, and harmonics-to-noise balance. Each recording is paired with a motor severity score measured during the same clinical session. The dataset includes:</p>
+<ul>
+<li>frequency variability (pitch-related measures)</li>
+<li>amplitude variability (loudness-based instability)</li>
+<li>harmonics-to-noise ratios (a proxy for voice quality and vocal fold stability)</li>
+<li>jitter, shimmer, and other fine-grained perturbation metrics</li>
+<li>speaker-level demographics such as gender and ID</li>
+<li>clinical motor severity scores collected on the same day</li>
+</ul>
+<p>These acoustic features capture subtle changes in vocal stability that can reflect underlying neuromotor control. In this phase of the analysis, the focus is not prediction but <strong>exploration of how these voice features shift across different levels of Parkinson’s motor severity</strong>.</p>
+</section>
+<section id="general-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="general-takeaways">General Takeaways</h3>
+</section>
+</section>
+<section id="project-goal" class="level2">
+<h2 class="anchored" data-anchor-id="project-goal">Project Goal</h2>
+<p>The primary objective for the initial stage of analysis is not focused on prediction but on <strong>understanding and characterizing the relationships</strong> between these acoustic markers and varying levels of Parkinson’s motor severity. The goal is to determine <strong>how these acoustic features behave</strong> across the spectrum of the clinical motor severity score.</p>
+</section>
+<section id="drishti-aggarwal" class="level1">
+<h1>Drishti Aggarwal</h1>
+<section id="inquiry-theme-statement" class="level2">
+<h2 class="anchored" data-anchor-id="inquiry-theme-statement">Inquiry Theme Statement</h2>
+<p>My overall theme explored how various vocal irregularity features such as pitch variability, amplitude variability, signal predictability, and noise–harmonics balance relate to motor severity in individuals with Parkinson’s disease. Across my views, I examined whether certain acoustic patterns tend to appear in patients with higher or lower motor severity scores, and how these patterns vary across demographic factors like sex and age.</p>
+<hr>
+<section id="view-1" class="level3">
+<h3 class="anchored" data-anchor-id="view-1">View 1</h3>
+</section>
+</section>
+<section id="directional-view-voice-irregularity-features-and-motor-severity-score" class="level2">
+<h2 class="anchored" data-anchor-id="directional-view-voice-irregularity-features-and-motor-severity-score">Directional View: Voice Irregularity Features and Motor Severity Score</h2>
+<p><img width="898" height="565" alt="Screenshot 2025-12-04 at 5 16 59 PM" src="https://github.com/user-attachments/assets/7f564bac-3d4f-4896-a1a8-c85a123dbde9"></p>
+<p><strong>What questions does this view answer?</strong> - How does motor severity score vary with different dimensions of voice irregularity, specifically amplitude variability and harmonics-to-noise ratio? - Do participants with higher motor severity tend to show higher variability in amplitude, pitch, or noise harmonics ratio? - Within user-selected regions of interest, how does the distribution of motor severity change?</p>
+<p><strong>Low-Level Tasks</strong> - <em>Retrieve value:</em> Identify motor severity scores for individual points.<br>
+- <em>Filter:</em> Use the selection brush to isolate subsets of participants.<br>
+- <em>Compare:</em> Visually compare severity patterns across amplitude variability vs harmonics-to-noise ratio.<br>
+- <em>Cluster / Identify anomalies:</em> Detect dense regions or unusual outliers in voice irregularity features.<br>
+- <em>Summarize:</em> Use the linked histogram to observe severity distributions for selected subsets.</p>
+</section>
+<section id="marks-and-channels" class="level2">
+<h2 class="anchored" data-anchor-id="marks-and-channels">Marks and Channels</h2>
+<p><strong>Marks used:</strong> point (circle)</p>
+<p><strong>Channels:</strong> - <strong>Position:</strong><br>
+- x = Amplitude Variability (left plot), Harmonics Noise Ratio (right plot)<br>
+- y = Motor Severity Score - <strong>Color hue:</strong> encodes pitch variability<br>
+- <strong>Opacity:</strong> lower opacity for background points to highlight brushed points</p>
+<p><strong>Why these choices?</strong> - Points positioned on x and y are optimal for showing continuous relationships.<br>
+- Color introduces a third feature without overwhelming the plot.<br>
+- Reduced opacity for background points makes the selection stand out.<br>
+- Constant point size avoids misleading emphasis.</p>
+<p><strong>Data encodings:</strong> - Amplitude Variability → x<br>
+- Harmonics Noise Ratio → x (right plot)<br>
+- Motor Severity Score → y<br>
+- Pitch Variability → color<br>
+- Selection state → opacity and histogram update</p>
+</section>
+<section id="interactions-dmi-bidirectional-linking" class="level2">
+<h2 class="anchored" data-anchor-id="interactions-dmi-bidirectional-linking">Interactions (DMI + Bidirectional Linking)</h2>
+<p><strong>Available interactions:</strong> - Brushing on each scatterplot<br>
+- Linked filtering across both scatterplots<br>
+- Severity sliders to set minimum and maximum motor severity<br>
+- Hover tooltips for retrieve-value tasks<br>
+- Histogram updates based on brushed subset</p>
+<p><strong>Why these interactions?</strong> - Brushing supports exploratory reasoning and cluster detection.<br>
+- Sliders allow focusing on clinically relevant severity ranges.<br>
+- Linked updates ensure scatterplots and histogram stay synchronized.</p>
+<p><strong>How they support tasks:</strong> - Brushing enables filtering, cluster detection, and anomaly identification.<br>
+- Sliders support comparison across severity ranges.<br>
+- Linked histogram aids summarization.<br>
+- Tooltips support retrieve-value tasks.</p>
+</section>
+<section id="critique-of-view-1" class="level2">
+<h2 class="anchored" data-anchor-id="critique-of-view-1">Critique of View 1</h2>
+<p><strong>What works well</strong> - Combining brushing with severity sliders enables flexible filtering.<br>
+- Sliders make early-stage vs advanced-stage exploration simple.<br>
+- Histogram responds clearly to both selection and sliders.<br>
+- Consistent encodings across plots support cognitive coherence.</p>
+<p><strong>What could be better</strong> - Users may be unsure whether brushing or sliders are “dominant” filters.<br>
+- Fixed bin widths may hide differences within narrow severity ranges.<br>
+- Numeric input boxes could allow more precise slider control.</p>
+<p><strong>Course Principles Critique</strong> - Interaction aligns with task needs.<br>
+- Multivariate detail is shown without clutter.<br>
+- Encodings leverage strong perceptual channels.<br>
+- Selected vs unselected data is distinguishable, though color separation could improve.</p>
+<hr>
+</section>
+<section id="view-2" class="level2">
+<h2 class="anchored" data-anchor-id="view-2">View 2</h2>
+</section>
+<section id="severity-group-comparison-signal-predictability-noise-harmonics-ratio" class="level2">
+<h2 class="anchored" data-anchor-id="severity-group-comparison-signal-predictability-noise-harmonics-ratio">Severity Group Comparison: Signal Predictability × Noise Harmonics Ratio</h2>
+<p><img width="1245" height="506" alt="Screenshot 2025-12-04 at 5 17 17 PM" src="https://github.com/user-attachments/assets/4a0b59bd-7e85-494f-9227-b3a638a614e8"></p>
+</section>
+<section id="questions-this-view-answers" class="level2">
+<h2 class="anchored" data-anchor-id="questions-this-view-answers">Questions This View Answers</h2>
+<ul>
+<li>How does the relationship between signal predictability and noise harmonics ratio differ across low, medium, and high motor severity groups?<br>
+</li>
+<li>Within each group, do individuals show distinct patterns in amplitude variability or motor severity?<br>
+</li>
+<li>Do these patterns change when filtering by sex?</li>
+</ul>
+</section>
+<section id="low-level-tasks" class="level2">
+<h2 class="anchored" data-anchor-id="low-level-tasks">Low-Level Tasks</h2>
+<ul>
+<li><em>Filter:</em> Click severity groups; use sex dropdown.<br>
+</li>
+<li><em>Cluster:</em> Identify patterns within severity groups.<br>
+</li>
+<li><em>Retrieve value:</em> Inspect points via position, color, and size.<br>
+</li>
+<li><em>Compare:</em> Contrast group differences.<br>
+</li>
+<li><em>Summarize:</em> Observe spread and overall structure.<br>
+</li>
+<li><em>Identify anomalies:</em> Spot outliers in the feature space.</li>
+</ul>
+</section>
+<section id="marks-and-channels-1" class="level2">
+<h2 class="anchored" data-anchor-id="marks-and-channels-1">Marks and Channels</h2>
+<p><strong>Bar chart (severity groups):</strong> - Mark = rectangle<br>
+- x = count<br>
+- y = severity group<br>
+- Color = highlight on selected group</p>
+<p><strong>Scatterplot:</strong> - Mark = point<br>
+- x = Signal Predictability<br>
+- y = Noise Harmonics Ratio<br>
+- Color = Motor Severity Score (continuous)<br>
+- Size = Amplitude Variability<br>
+- Opacity = reduced for background points</p>
+<p><strong>Why these choices?</strong> - Scatterplot conveys continuous relationships clearly.<br>
+- Color and size enable multivariate encoding.<br>
+- Clickable bar chart gives intuitive categorical filtering.<br>
+- Sex dropdown is ideal for binary segmentation.</p>
+</section>
+<section id="interactions" class="level2">
+<h2 class="anchored" data-anchor-id="interactions">Interactions</h2>
+<ul>
+<li>Click-to-filter bar chart<br>
+</li>
+<li>Sex dropdown<br>
+</li>
+<li>Linked highlighting<br>
+</li>
+<li>Immediate dynamic updates</li>
+</ul>
+</section>
+<section id="how-they-support-tasks" class="level2">
+<h2 class="anchored" data-anchor-id="how-they-support-tasks">How They Support Tasks</h2>
+<ul>
+<li>Filtering supports subgroup comparison.<br>
+</li>
+<li>Interactivity isolates relevant subsets.<br>
+</li>
+<li>Layout keeps logic clear and interpretable.</li>
+</ul>
+</section>
+<section id="critique-of-view-2" class="level2">
+<h2 class="anchored" data-anchor-id="critique-of-view-2">Critique of View 2</h2>
+<p><strong>What works well</strong> - Clear filtering structure through bar chart and dropdown<br>
+- Four-dimensional scatterplot remains readable<br>
+- Group differences become more visible after filtering</p>
+<p><strong>What could improve</strong> - Scatterplot is dense without filters<br>
+- Color scale may limit precision<br>
+- A trend line could reveal patterns more clearly</p>
+<p><strong>Course Principles</strong> - Good balance between information and simplicity<br>
+- Interactivity reduces cognitive load<br>
+- Strong use of perceptual channels</p>
+<hr>
+</section>
+<section id="view-3" class="level2">
+<h2 class="anchored" data-anchor-id="view-3">View 3</h2>
+</section>
+<section id="age-filtered-dmi-linked-scatterplots-pitch-variability-amplitude-variability-and-pitch-variability-signal-predictability" class="level2">
+<h2 class="anchored" data-anchor-id="age-filtered-dmi-linked-scatterplots-pitch-variability-amplitude-variability-and-pitch-variability-signal-predictability">Age-Filtered, DMI-Linked Scatterplots: Pitch Variability × Amplitude Variability and Pitch Variability × Signal Predictability</h2>
+<p><img width="831" height="646" alt="Screenshot 2025-12-04 at 5 17 36 PM" src="https://github.com/user-attachments/assets/a800af36-0484-410a-8356-2223e30a131e"></p>
+</section>
+<section id="questions-this-view-answers-1" class="level2">
+<h2 class="anchored" data-anchor-id="questions-this-view-answers-1">Questions This View Answers</h2>
+<ul>
+<li>How do feature relationships change across different age ranges?<br>
+</li>
+<li>Do male and female voices show different structural patterns?<br>
+</li>
+<li>How does motor severity distribute within brushed subsets?<br>
+</li>
+<li>Are feature relationships consistent across demographic subgroups?</li>
+</ul>
+</section>
+<section id="low-level-tasks-1" class="level2">
+<h2 class="anchored" data-anchor-id="low-level-tasks-1">Low-Level Tasks</h2>
+<ul>
+<li><em>Filter:</em> Age slider; legend-based sex filter<br>
+</li>
+<li><em>Brush / select:</em> Highlight regions in either scatterplot<br>
+</li>
+<li><em>Explore:</em> Follow selections across two plots<br>
+</li>
+<li><em>Compare:</em> Sex differences; feature-pair differences; age differences<br>
+</li>
+<li><em>Summarize:</em> Histogram of motor severity<br>
+</li>
+<li><em>Identify anomalies:</em> Spot unusual points in either plot</li>
+</ul>
+</section>
+<section id="marks-and-channels-2" class="level2">
+<h2 class="anchored" data-anchor-id="marks-and-channels-2">Marks and Channels</h2>
+<p><strong>Scatterplots</strong> - Mark = point<br>
+- x (both plots) = Pitch Variability<br>
+- y (left) = Amplitude Variability<br>
+- y (right) = Signal Predictability<br>
+- Color = sex<br>
+- Opacity = selection state<br>
+- Size = constant</p>
+<p><strong>Histogram</strong> - x = Motor Severity<br>
+- height = count<br>
+- Color = selection-aware</p>
+<p><strong>Age Slider</strong> - Encodes the minimum age filter</p>
+</section>
+<section id="why-these-choices" class="level2">
+<h2 class="anchored" data-anchor-id="why-these-choices">Why These Choices</h2>
+<ul>
+<li>Scatterplots best show continuous pairwise feature relationships.<br>
+</li>
+<li>Shared x axis supports mental alignment between plots.<br>
+</li>
+<li>Sex color encoding supports categorical comparison.<br>
+</li>
+<li>Histogram ties selections back to clinical severity.<br>
+</li>
+<li>Slider is intuitive for numeric demographic filtering.</li>
+</ul>
+</section>
+<section id="interactions-1" class="level2">
+<h2 class="anchored" data-anchor-id="interactions-1">Interactions</h2>
+<ul>
+<li>Bidirectional brushing<br>
+</li>
+<li>Legend-based highlighting<br>
+</li>
+<li>Age filtering<br>
+</li>
+<li>Linked histogram updates<br>
+</li>
+<li>Dynamic opacity changes</li>
+</ul>
+</section>
+<section id="how-they-support-tasks-1" class="level2">
+<h2 class="anchored" data-anchor-id="how-they-support-tasks-1">How They Support Tasks</h2>
+<ul>
+<li>Filtering supports subgroup analysis (age, sex).<br>
+</li>
+<li>Brushing supports cluster and anomaly exploration.<br>
+</li>
+<li>Linking supports pattern-tracking across features.<br>
+</li>
+<li>Histogram supports summarization of clinical severity.</li>
+</ul>
+</section>
+<section id="critique-of-view-3" class="level2">
+<h2 class="anchored" data-anchor-id="critique-of-view-3">Critique of View 3</h2>
+<p><strong>What works well</strong> - Shared x axis enhances comparability.<br>
+- Age slider and legend highlight enable demographic segmentation.<br>
+- Brushing clearly reveals cross-feature alignment.<br>
+- Histogram reinforces clinical interpretation.</p>
+<p><strong>What could improve</strong> - Very high or narrow age ranges produce sparse views.<br>
+- Color-blind palette alternatives could improve accessibility.<br>
+- Numeric entry box would support finer age adjustments.</p>
+<p><strong>Course Principles</strong> - Interaction supports exploratory tasks.<br>
+- Strong encodings (position, color) ensure interpretability.<br>
+- Cognitive load remains manageable due to clear separation of controls.</p>
+<hr>
+</section>
+<section id="individual-summary" class="level2">
+<h2 class="anchored" data-anchor-id="individual-summary">Individual Summary</h2>
+<p>Across my three views, my main goal was to explore how different voice irregularity features relate to motor severity while still making the dashboard genuinely interactive. Each view taught me something different about both the data and the design process.</p>
+<p>In the first view, I focused on understanding patterns between amplitude variability and severity. Building the brushing interaction made me realize how much the choice of interaction shapes what users notice. Even a simple brush can shift attention toward clusters that were not obvious at first.</p>
+<p>The second view pushed me to think more about grouping and comparison. Creating severity categories helped reveal broader patterns, but I also learned how sensitive the results are to how those bins are defined. This view made me realise that preprocessing decisions can strongly influence the view’s interpretability.</p>
+<p>The third view was the most challenging. Getting multiple scatterplots, a demographic filter, and the legend highlight to work together exposed a lot of hidden complexity in Altair. I had to rethink how filters pass through each chart and how to keep interactions intuitive instead of overwhelming. Adding the severity histogram helped tie the view back to the clinical interpretation, which made the whole dashboard feel more connected.</p>
+<p>Overall, I learned that interactive visualization is less about adding features and more about making intentional choices about what users should be able to ask. If I were to do this again, I would spend more time up front planning interactions instead of adjusting them reactively. Still, the process made me more confident in linking charts, managing selections, and designing views that support exploratory questions.</p>
+<hr>
+</section>
+</section>
+<section id="rohan-agarwal" class="level1">
+<h1>Rohan Agarwal</h1>
+<section id="inquiry-theme-statement-1" class="level2">
+<h2 class="anchored" data-anchor-id="inquiry-theme-statement-1">Inquiry Theme Statement</h2>
+<p>My inquiry theme focuses on exploring how <strong>voice biomarkers</strong> captured through remote telemonitoring can help understand <strong>Parkinson’s disease severity and progression</strong>. Voice measurements reflect physiological changes that accompany motor dysfunction, so analyzing these features can provide non-invasive insights into patient status. My goal is to understand individual patient differences, demographic and vocal relationships with severity, and whether voice-based patient subtypes reveal meaningful distinctions in disease burden.</p>
+</section>
+<section id="advanced-data-wrangling-explanation" class="level2">
+<h2 class="anchored" data-anchor-id="advanced-data-wrangling-explanation">Advanced Data Wrangling Explanation</h2>
+<p>The dataset contains repeated recordings of 42 Parkinson’s patients, each with several months of observations and 16 acoustic biomarkers. Preparing the dataset for visual analysis involved multiple advanced transformations to bridge raw signal processing data with clinical interpretability.</p>
+<p><strong>1. Standardization and Normalization</strong> I first standardized all 16 voice biomarkers using z-scores. The feature set includes metrics with vastly different magnitudes—such as jitter percentage values under 0.01 and harmonic-to-noise ratios exceeding 20. Direct comparison would be misleading without normalization, so z-scoring allowed deviations to be interpreted uniformly across all biomarkers, centering the data around population means.</p>
+<p><strong>2. Fingerprint Aggregation and Reshaping</strong> To create individual patient “voice fingerprints,” I aggregated the standardized biomarkers by patient and calculated the mean for each feature. Because Altair works naturally with “long” data, I reshaped this aggregated table using <code>melt</code> into a <code>feature_name</code> and <code>z_score</code> format. This allowed biomarker deviations to be encoded efficiently as a diverging bar chart per patient.</p>
+<p><strong>3. Modeling Disease Progression</strong> To capture disease progression, I modeled each patient’s <code>total_UPDRS</code> trajectory using a simple linear regression of severity over time. The slope of this regression summarized the patient’s daily rate of change in disease severity. This slope metric was crucial for ranking patients from “fastest worsening” to “most stable.” I merged these slopes back into the full dataset and generated ranks to allow for the interactive filtering of top progressors.</p>
+<p><strong>4. Demographic Baselines</strong> For demographic analysis, I extracted the earliest <code>motor_UPDRS</code> measurement for each patient to represent their baseline severity. This enabled a patient-level scatter plot relating age to baseline severity while keeping the full longitudinal recordings available for deeper analysis of specific voice metrics.</p>
+<p><strong>5. Clustering and Subtype Discovery</strong> For subtype discovery, I discretized <code>total_UPDRS</code> into severity bands. I then ran KMeans clustering on selected voice features to form unsupervised voice clusters. Because cluster-by-severity combinations were incomplete, I used a full <code>MultiIndex</code> reindexing approach to generate a consistent heatmap structure. Finally, I computed cluster-wise means for selected biomarkers, normalized them to a 0-1 range for comparability, and reshaped them for parallel coordinate visualization.</p>
+<p><strong>Conclusion</strong> Across all three views, the wrangling combined multilevel aggregation, normalization, regression-based summarization, discretization, scaling, clustering, and comprehensive reshaping to create interpretable and cohesive inputs for visualization.</p>
+<hr>
+</section>
+<section id="view-1-patient-voice-fingerprints-and-clinical-progression" class="level2">
+<h2 class="anchored" data-anchor-id="view-1-patient-voice-fingerprints-and-clinical-progression">View 1: Patient Voice Fingerprints and Clinical Progression</h2>
+<section id="directional-view" class="level3">
+<h3 class="anchored" data-anchor-id="directional-view">Directional View</h3>
+<p>This view explores how individual patients deviate from population-level voice patterns and how these differences connect to clinical disease progression.</p>
+</section>
+<section id="questions-and-low-level-tasks-stasko" class="level3">
+<h3 class="anchored" data-anchor-id="questions-and-low-level-tasks-stasko">Questions and Low-Level Tasks (Stasko)</h3>
+<ul>
+<li><strong>Question Answered:</strong> How does an individual patient’s voice biomarker profile compare to the population, and how does this relate to their daily clinical progression rate?</li>
+<li><strong>Retrieve Value:</strong> Identify precise z-scored deviations for each biomarker.</li>
+<li><strong>Filter:</strong> Select a patient and restrict ranking views using a slider.</li>
+<li><strong>Compare:</strong> Compare progression levels across patients and deviations across biomarkers.</li>
+<li><strong>Characterize Distribution:</strong> Understand which biomarkers show consistent elevation or suppression.</li>
+<li><strong>Find Extremum and Sort:</strong> Identify patients with the most rapid worsening.</li>
+</ul>
+<blockquote class="blockquote">
+<p><img width="786" height="1209" alt="Screenshot 2025-12-04 173825" src="https://github.com/user-attachments/assets/d3b91e44-cf19-46c8-9333-2ffc1b31312a"></p>
+</blockquote>
+</section>
+<section id="describe-channels-and-encoding" class="level3">
+<h3 class="anchored" data-anchor-id="describe-channels-and-encoding">Describe Channels and Encoding</h3>
+<p>This view is structured as a three-panel dashboard: 1. <strong>Fingerprint Panel:</strong> Uses a diverging bar chart. The <strong>x-channel</strong> encodes the standardized biomarker value (positive = above average, negative = below average). The <strong>y-channel</strong> lists biomarker names. <strong>Color</strong> encodes whether the value is above or below zero (diverging). This communicates direction and magnitude at a glance. 2. <strong>Ranking Panel:</strong> Ranks patients by clinical progression slope. The <strong>x-channel</strong> encodes slope, <strong>y-channel</strong> encodes patient ID (sorted descending). <strong>Color</strong> encodes worsening vs.&nbsp;stable disease. <strong>Opacity</strong> highlights the selected patient. 3. <strong>Trajectory Panel:</strong> Shows longitudinal trajectories using line marks. The <strong>x-channel</strong> encodes time (days), <strong>y-channel</strong> encodes <code>total_UPDRS</code>. <strong>Stroke width</strong> and <strong>opacity</strong> emphasize the selected patient against a context of all other patients.</p>
+</section>
+<section id="describe-interaction" class="level3">
+<h3 class="anchored" data-anchor-id="describe-interaction">Describe Interaction</h3>
+<ul>
+<li><strong>Dropdown Menu:</strong> Selects a specific patient for the fingerprint view.</li>
+<li><strong>Slider:</strong> Filters progression panels to show only the top N ranked progressors.</li>
+<li><strong>Point Selection:</strong> Bi-directionally links the ranking chart and trajectory chart. Clicking a bar highlights the trajectory; clicking a trajectory highlights the bar.</li>
+<li><strong>Tooltips:</strong> Provide exact values across all charts for inspection.</li>
+</ul>
+</section>
+<section id="critique-of-the-view" class="level3">
+<h3 class="anchored" data-anchor-id="critique-of-the-view">Critique of the View</h3>
+<ul>
+<li><strong>Suitability:</strong> The view supports the analytic question directly by showing how voice deviations map onto clinical worsening. The layout encourages a natural progression from fingerprint interpretation to ranking to temporal patterns.</li>
+<li><strong>What Works Well:</strong> The diverging bar chart is intuitive and compact. Ranking makes progression interpretable at scale. Bi-directional linking enhances discoverability. Separation of panels prevents clutter.</li>
+<li><strong>What Could Be Better:</strong> The fingerprint view is not linked back to the progression selection automatically. Overplotting in trajectory lines may obscure subtle changes. Linear modeling simplifies complex patterns and may miss non-linear progression.</li>
+<li><strong>Course Principles:</strong> Encoding choices leverage position, color, and length effectively. Interactivity reduces cognitive load via stepwise filtering. Design balances density and interpretability.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="view-2-demographic-and-voice-feature-relationships-with-disease-severity" class="level2">
+<h2 class="anchored" data-anchor-id="view-2-demographic-and-voice-feature-relationships-with-disease-severity">View 2: Demographic and Voice Feature Relationships with Disease Severity</h2>
+<section id="directional-view-1" class="level3">
+<h3 class="anchored" data-anchor-id="directional-view-1">Directional View</h3>
+<p>This view focuses on understanding how age, gender, and selected voice metrics relate to measured disease severity.</p>
+</section>
+<section id="questions-and-low-level-tasks-stasko-1" class="level3">
+<h3 class="anchored" data-anchor-id="questions-and-low-level-tasks-stasko-1">Questions and Low-Level Tasks (Stasko)</h3>
+<ul>
+<li><strong>Question Answered:</strong> How do demographic factors and specific voice biomarkers relate to disease severity at both baseline and across all recordings?</li>
+<li><strong>Correlate:</strong> Relate predictors such as age and voice metrics to severity.</li>
+<li><strong>Filter:</strong> Isolate subgroups through brushing, clicking, and legend filters.</li>
+<li><strong>Retrieve Value:</strong> Inspect individual patient attributes.</li>
+<li><strong>Compare:</strong> Contrast male and female patterns.</li>
+<li><strong>Characterize Distribution:</strong> Explore how severity spreads within demographic slices.</li>
+</ul>
+<blockquote class="blockquote">
+<p><img width="1112" height="739" alt="Screenshot 2025-12-04 173836" src="https://github.com/user-attachments/assets/8a706400-1113-4968-982c-bf61efe62835"></p>
+</blockquote>
+</section>
+<section id="describe-channels-and-encoding-1" class="level3">
+<h3 class="anchored" data-anchor-id="describe-channels-and-encoding-1">Describe Channels and Encoding</h3>
+<p>The view is composed of two vertically stacked panels: 1. <strong>Demographic Scatter Plot (Top):</strong> <strong>X-channel</strong> encodes patient age, <strong>y-channel</strong> encodes baseline <code>motor_UPDRS</code>. Each point is a patient. <strong>Color</strong> encodes gender, and <strong>opacity</strong> adjusts based on selection. 2. <strong>Longitudinal Plot (Bottom):</strong> <strong>X-channel</strong> encodes <code>total_UPDRS</code>, <strong>y-channel</strong> encodes the selected voice metric (controlled via radio selection). <strong>Color</strong> encodes gender. Multiple regression lines show overall trends per gender. Smaller points and reduced opacity manage density.</p>
+</section>
+<section id="describe-interaction-1" class="level3">
+<h3 class="anchored" data-anchor-id="describe-interaction-1">Describe Interaction</h3>
+<ul>
+<li><strong>Brushing:</strong> A brush selection on the top plot filters the bottom plot dynamically, allowing demographic constraint over time-series observations.</li>
+<li><strong>Clicking:</strong> Selects a patient across both panels.</li>
+<li><strong>Legend Interaction:</strong> Filters gender categories.</li>
+<li><strong>Radio Buttons:</strong> Toggles between multiple voice metrics for the y-axis of the bottom panel.</li>
+<li><strong>Checkbox:</strong> Toggles trend lines on/off.</li>
+</ul>
+</section>
+<section id="critique-of-the-view-1" class="level3">
+<h3 class="anchored" data-anchor-id="critique-of-the-view-1">Critique of the View</h3>
+<ul>
+<li><strong>Suitability:</strong> Highly effective at assessing demographic and voice feature correlations with severity. Dynamic metric selection is particularly powerful.</li>
+<li><strong>What Works Well:</strong> Brushing links the two levels naturally. Gender-based filtering is intuitive. Radio selection allows for compact exploration of multiple metrics. Trend lines summarize relationships visually.</li>
+<li><strong>What Could Be Better:</strong> Mixing patient-level (top) and observation-level (bottom) data might confuse some analyses. Overplotting remains a concern in the lower panel. Regression lines lack uncertainty bands.</li>
+<li><strong>Course Principles:</strong> Uses strong positional channels for correlation tasks. Interaction reduces clutter and supports “focus plus context.”</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="view-3-voice-based-patient-subtypes-and-severity-patterns" class="level2">
+<h2 class="anchored" data-anchor-id="view-3-voice-based-patient-subtypes-and-severity-patterns">View 3: Voice-Based Patient Subtypes and Severity Patterns</h2>
+<section id="directional-view-2" class="level3">
+<h3 class="anchored" data-anchor-id="directional-view-2">Directional View</h3>
+<p>This view investigates whether voice-derived clusters reveal meaningful differences in severity and vocal characteristics.</p>
+</section>
+<section id="questions-and-low-level-tasks-stasko-2" class="level3">
+<h3 class="anchored" data-anchor-id="questions-and-low-level-tasks-stasko-2">Questions and Low-Level Tasks (Stasko)</h3>
+<ul>
+<li><strong>Question Answered:</strong> Can patients be grouped into meaningful voice-based subtypes, and how do these clusters relate to disease severity?</li>
+<li><strong>Cluster:</strong> Identify voice-based patient groups.</li>
+<li><strong>Characterize Distribution:</strong> Understand how severity levels populate each cluster.</li>
+<li><strong>Compare:</strong> Contrast multi-feature voice profiles across clusters.</li>
+<li><strong>Retrieve Value:</strong> Obtain cluster-specific severity means and counts.</li>
+</ul>
+<blockquote class="blockquote">
+<p><img width="776" height="669" alt="Screenshot 2025-12-04 173844" src="https://github.com/user-attachments/assets/9019eb09-08fd-4dad-9d93-ca3b868b1a6b"></p>
+</blockquote>
+</section>
+<section id="describe-channels-and-encoding-2" class="level3">
+<h3 class="anchored" data-anchor-id="describe-channels-and-encoding-2">Describe Channels and Encoding</h3>
+<p>This view couples a heatmap with a parallel coordinates plot: 1. <strong>Heatmap:</strong> <strong>X-channel</strong> encodes Cluster ID, <strong>y-channel</strong> encodes discretized severity bands. <strong>Color</strong> encodes the mean <code>total_UPDRS</code> for that combination. This communicates the severity load per cluster. 2. <strong>Parallel Coordinates:</strong> <strong>X-channel</strong> encodes individual voice features, <strong>y-channel</strong> encodes normalized values (0-1). <strong>Color</strong> encodes Cluster ID. <strong>Stroke width</strong> and <strong>opacity</strong> emphasize selected clusters.</p>
+</section>
+<section id="describe-interaction-2" class="level3">
+<h3 class="anchored" data-anchor-id="describe-interaction-2">Describe Interaction</h3>
+<ul>
+<li><strong>Point Selection:</strong> Highlights specific clusters in the parallel coordinates plot.</li>
+<li><strong>Tooltips:</strong> Assist with retrieving exact values.</li>
+<li><strong>Note:</strong> While the heatmap is not electronically linked to the selection, the conceptual connection via Cluster IDs helps users interpret severity patterns relative to voice profiles.</li>
+</ul>
+</section>
+<section id="critique-of-the-view-2" class="level3">
+<h3 class="anchored" data-anchor-id="critique-of-the-view-2">Critique of the View</h3>
+<ul>
+<li><strong>Suitability:</strong> Directly addresses clustering and multi-feature comparison tasks.</li>
+<li><strong>What Works Well:</strong> The heatmap provides a quick overview of severity distribution. Parallel coordinates reveal deep structure in the voice feature space. Normalization improves interpretability. Selection-driven highlighting aids pattern recognition.</li>
+<li><strong>What Could Be Better:</strong> Linking the heatmap and parallel coordinates interactions would strengthen the design. The choice of <em>k</em> clusters is not visually justified. Parallel coordinates can be hard to read when multiple lines overlap.</li>
+<li><strong>Course Principles:</strong> Balances summary and detail views. Uses strong channels for multivariate data. Interaction supports focus plus context.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="individual-summary-1" class="level2">
+<h2 class="anchored" data-anchor-id="individual-summary-1">Individual Summary</h2>
+<p>I was responsible for designing and implementing three views that collectively explore voice-based indicators of Parkinson’s disease progression. I developed the complete wrangling pipeline, including standardizing voice features, deriving patient-level fingerprints, computing slope-based severity progression metrics, calculating baseline severity values, discretizing severity bands, and clustering patients based on selected vocal features. I also implemented the visual encodings and interactive components such as dropdowns, sliders, brushing, legend filtering, and selection linking.</p>
+<p>Through this project, I learned the importance of structuring wrangling steps around analytic questions rather than forcing questions to fit the data. The progression slopes illustrated how summarization can reveal broad trends, but also highlighted the need for caution when patient trajectories deviate from linearity. The demographic view taught me the importance of consistent aggregation levels, while the clustering view showed both the power and limitations of unsupervised methods in exploratory contexts.</p>
+<p>If I revisited the project, I would strengthen cross-linking between the fingerprint and progression views, apply uncertainty bands for regression, and use silhouette analysis or elbow methods to justify cluster count choices. I would also improve the flow between the heatmap and parallel coordinates chart using interactive filtering. Overall, the project deepened my ability to combine wrangling, visual encoding, and interaction design to support nuanced exploratory analysis.</p>
+<p>Here is the text converted into a clean, structured Markdown format.</p>
+<hr>
+</section>
+</section>
+<section id="jibek-dzhunusova" class="level1">
+<h1>Jibek Dzhunusova</h1>
+<section id="inquiry-theme-statement-investigating-how-voice-biomarkers-vary-over-time-within-patients" class="level2">
+<h2 class="anchored" data-anchor-id="inquiry-theme-statement-investigating-how-voice-biomarkers-vary-over-time-within-patients">Inquiry Theme Statement: Investigating How Voice Biomarkers Vary Over Time within Patients</h2>
+<p>This project explores variability in Parkinson’s disease voice biomarkers by examining how key vocal measures—such as Jitter(%), Shimmer(dB), UPDRS scores, and DFA—change over time, distribute within individuals, and relate across the broader patient population.</p>
+<p>The inquiry centers on understanding patterns of instability, degrees of variability, and cross-patient differences that may indicate severity, irregularity, or progression in vocal symptoms. Using a combination of time-series, distributional, and relational visualizations, this analysis enables both within-patient and between-patient comparisons while supporting interactive exploration through brushing, highlighting, and bidirectional linking. Together, the three views help reveal whether certain patients show unusually high fluctuations, whether distributions are concentrated or widely spread, and whether these patterns align with overall UPDRS severity or demographic factors such as age group.</p>
+</section>
+<section id="advanced-data-wrangling-explanation-1" class="level2">
+<h2 class="anchored" data-anchor-id="advanced-data-wrangling-explanation-1">Advanced Data Wrangling Explanation</h2>
+<p>The Parkinson’s Telemonitoring dataset contains 5,875 recordings across 42 patients. Each row represents a single session with vocal features and UPDRS scores. To support the three linked views, the data was transformed into two levels: record-level data (for time-series and violin plots) and patient-level summaries (for scatter plots).</p>
+<p>First, recordings were grouped by <code>subject#</code> to compute per-patient metrics such as mean UPDRS, mean DFA, and total number of recordings. These summaries serve as the scatterplot dataset, where each point represents a patient rather than a single assessment.</p>
+<p>For the time-series view, recordings were cleaned, sorted by session order, and the Jitter/Shimmer fields were extracted without aggregation to preserve temporal variation.</p>
+<p>For the violin plot, the dataset was kept at the record level but made interactive by using lookup joins on <code>subject#</code>. This allows brushing in the scatterplots to filter the violin plot dynamically and show only selected patients’ distributions.</p>
+<p>Additional wrangling included creating age-group bins for point-size encoding, converting patient IDs to labels for tooltips, and ensuring consistent numeric types. All three views link through the shared key <code>subject#</code>, enabling synchronized brushing and bidirectional highlighting.</p>
+<hr>
+</section>
+<section id="view-1-time-series-plot-of-jitter-and-shimmerdb" class="level2">
+<h2 class="anchored" data-anchor-id="view-1-time-series-plot-of-jitter-and-shimmerdb">View 1: Time-Series Plot of Jitter(%) and Shimmer(dB)</h2>
+<p><strong>Analytic Question:</strong> How do Jitter and Shimmer change over time for each patient, and how do these temporal patterns differ between patients?</p>
+<p><strong>Task Abstractions:</strong> * <strong>Compare Trends:</strong> Examine the trajectories of Jitter and Shimmer across sessions. * <strong>Filter:</strong> Select specific patients to isolate and compare time-series patterns. * <strong>Identify Anomalies:</strong> Detect sudden spikes or irregular changes in vocal instability. <img width="1263" height="841" alt="Screenshot 2025-12-04 191136" src="https://github.com/user-attachments/assets/4b1baca8-662e-4176-b923-edc2401d35e6"></p>
+<p><strong>Channels + Encoding:</strong> * <strong>X-axis:</strong> Recording session index (temporal) * <strong>Y-axis:</strong> Jitter(%) or Shimmer(dB) * <strong>Color:</strong> Patient ID (distinguishes trajectories) * <strong>Line mark:</strong> Represents changes over time for each patient * <strong>Tooltip:</strong> Exact score + patient identifier</p>
+<p><strong>Interaction (DMI):</strong> Users can filter by patient selection, enabling multiview coordination. Selecting patient 14 or 36 allows examination of extreme cases—steady vs.&nbsp;highly irregular patterns.</p>
+<p><strong>Critique:</strong> * <strong>Strengths:</strong> Excellent for spotting spikes, comparing individual trajectories, and identifying instability. * <strong>Limitations:</strong> With many lines, overplotting can increase visual noise; it requires filtering to be interpretable.</p>
+<hr>
+</section>
+<section id="view-2-violin-plot-of-updrs-voice-variability-for-selected-patients" class="level2">
+<h2 class="anchored" data-anchor-id="view-2-violin-plot-of-updrs-voice-variability-for-selected-patients">View 2: Violin Plot of UPDRS / Voice Variability for Selected Patients</h2>
+<p><strong>Analytic Question:</strong> What does the distribution of UPDRS or voice-feature values reveal about each selected patient’s variability?</p>
+<p><strong>Task Abstractions:</strong> * <strong>Summarize Distribution:</strong> Visualize density and common value ranges. * <strong>Compare Variability:</strong> Use brushing to compare multiple patients. * <strong>Retrieve Frequencies:</strong> Identify how often certain scores occur.</p>
+<p><img width="921" height="1134" alt="Screenshot 2025-12-04 191156" src="https://github.com/user-attachments/assets/31ba9c41-7bd5-4302-a2fe-2a84aa1aa5f4"></p>
+<p><strong>Channels + Encoding:</strong> * <strong>X-axis:</strong> Selected patients (categorical) * <strong>Y-axis:</strong> UPDRS or voice-feature values * <strong>Area width:</strong> Density of occurrences * <strong>Color:</strong> Patient ID consistency * <strong>Tooltip:</strong> Count and value distribution</p>
+<p><strong>Interaction (DMI):</strong> Violin plots update only when users brush-select patients in the scatter plot or time series. This supports linked, bidirectional filtering across views.</p>
+<p><strong>Critique:</strong> * <strong>Strengths:</strong> Provides a compact summary of variation and shape of distributions. * <strong>Limitations:</strong> Violin shape may be hard to interpret without interactive tooltips; requires selection limits (≤7 patients) to stay readable.</p>
+<hr>
+</section>
+<section id="view-3-scatter-plots-of-updrs-dfa-age-groups-and-recording-count" class="level2">
+<h2 class="anchored" data-anchor-id="view-3-scatter-plots-of-updrs-dfa-age-groups-and-recording-count">View 3: Scatter Plots of UPDRS, DFA, Age Groups, and Recording Count</h2>
+<p><strong>Analytic Question:</strong> How do patients differ in severity, recording frequency, and voice biomarkers, and what patterns appear when comparing selected patients?</p>
+<p><strong>Task Abstractions:</strong> * <strong>Correlate:</strong> Compare UPDRS with DFA and number of recordings. * <strong>Filter &amp; Highlight:</strong> Brush on one plot to highlight the same patients in the paired view. * <strong>Cluster by Attributes:</strong> Detect subgroups using point size (age group) and position.</p>
+<blockquote class="blockquote">
+<p><img width="928" height="327" alt="Screenshot 2025-12-04 191207" src="https://github.com/user-attachments/assets/db57af69-ad18-4880-b947-4abf281650a6"></p>
+</blockquote>
+<p><strong>Channels + Encoding:</strong> * <strong>X-axis:</strong> Mean UPDRS * <strong>Y-axis:</strong> Mean DFA / Recording count * <strong>Color:</strong> Sex group or patient category * <strong>Size:</strong> Age group * <strong>Point mark:</strong> Each dot = one patient * <strong>Tooltip:</strong> Full patient summary stats</p>
+<p><strong>Interaction (DMI + Bidirectional Linking):</strong> Brushing in one scatter plot highlights the same patients in the second scatter plot and updates the violin plot. This allows fluid cross-view exploration of severity + variability.</p>
+<p><strong>Critique:</strong> * <strong>Strengths:</strong> Strong for revealing correlation patterns and clusters. Age group encoding adds demographic context. * <strong>Limitations:</strong> Size encoding overlaps in dense areas; users may misinterpret point size as magnitude instead of categorical bins.</p>
+<hr>
+</section>
+<section id="individual-summary-2" class="level2">
+<h2 class="anchored" data-anchor-id="individual-summary-2">Individual Summary</h2>
+<p>Across the three coordinated visualizations, this analysis provides a multilevel perspective on Parkinson’s voice biomarkers. The time-series view reveals how vocal irregularity evolves for each patient, highlighting temporal instability patterns and enabling direct comparisons—such as patient 36’s extreme fluctuations versus patient 14’s relatively stable trajectory. The violin plot complements this by summarizing within-patient variability, showing whether distributions are tight (consistent values) or wide (high instability), and how often specific UPDRS or feature values occur. This distributional view becomes especially powerful when linked to brushing from the other two views, allowing users to isolate only those patients of interest.</p>
+<p>The scatter plots provide the cross-patient perspective, exposing broader relationships between severity, voice measures, and demographic factors like age group. They help identify whether patients with more recordings tend to have higher severity, how DFA relates to UPDRS, and how selected patients compare to the overall population. Through bidirectional linking, users can seamlessly move between global patterns and detailed patient-level variability.</p>
+<p>Together, these views form a cohesive analytical system that supports temporal, distributional, and relational reasoning—allowing for a richer understanding of variability in Parkinson’s vocal biomarkers.</p>
+<hr>
+</section>
+</section>
+<section id="zhanerke-zhumash" class="level1">
+<h1>Zhanerke Zhumash</h1>
+<section id="inquiry-theme" class="level3">
+<h3 class="anchored" data-anchor-id="inquiry-theme">Inquiry Theme</h3>
+<p><strong>Temporal evolution of acoustic biomarkers and their relationship with Parkinson’s disease severity.</strong></p>
+<hr>
+</section>
+<section id="advanced-data-wrangling-explanation-2" class="level2">
+<h2 class="anchored" data-anchor-id="advanced-data-wrangling-explanation-2">Advanced Data Wrangling Explanation</h2>
+<p><strong>For View 1:</strong> - I subset the UCI Parkinson’s telemonitoring data to key acoustic and clinical variables, then renamed columns into interpretable labels. I transformed demographic fields by mapping <code>sex</code> to <code>"Male"/"Female"</code> and binning age into ordered ranges. To focus on early progression, I filtered recordings to <code>test_time ≤ 100</code> days and computed per-subject means, then derived feature–severity correlations. Finally, I reshaped the data to long format for time-series plots and built interaction-ready tables that support filtering by severity sliders, feature selection, age group, sex, and brushed time windows.</p>
+<p><strong>For View 2:</strong> - I first combined the UCI Parkinson’s feature and target tables and explicitly re-ordered columns so <code>subject#</code> is the primary key. I then created a human-readable <code>sex_label</code> field by mapping the binary sex variable to “Male” and “Female.” To analyze patient-level patterns, I aggregated recordings by <code>subject#</code>, computing mean <code>total_UPDRS</code>, mean <code>motor_UPDRS</code>, and mean values for a rich set of acoustic features (jitter, shimmer, HNR, RPDE, DFA, PPE). This produced a compact <code>subject_means</code> table for scatterplots and regression lines. Separately, I derived <code>gender_counts</code> via a grouped nunique on <code>subject#</code>, and retained the full longitudinal df for time-series plots, where a slider-filtered <code>test_time</code> keeps trajectories aligned with interactive sex-based filtering and custom pink/blue subject palettes.</p>
+<p><strong>For View 3:</strong> - The wrangling begins by computing each subject’s mean acoustic features and then measuring the between-subject standard deviation, revealing which biomarkers vary the most across individuals. The bar chart ranks these features and allows users to click one feature to explore. The linked scatterplot then displays how that chosen feature’s subject-level mean relates to their average Total UPDRS severity, enabling a clean comparison of variability versus disease burden.</p>
+<hr>
+</section>
+<section id="view-1-temporal-patterns-of-voice-irregularity-across-demographic-groups" class="level2">
+<h2 class="anchored" data-anchor-id="view-1-temporal-patterns-of-voice-irregularity-across-demographic-groups">View 1: Temporal Patterns of Voice Irregularity Across Demographic Groups</h2>
+<section id="questions-stasko" class="level3">
+<h3 class="anchored" data-anchor-id="questions-stasko">Questions (Stasko)</h3>
+<p>Do voice features show recurring or periodic patterns over time, within specific age and sex groups, that may signal early progression of Parkinson’s motor symptoms?</p>
+</section>
+<section id="low-level-tasks-2" class="level3">
+<h3 class="anchored" data-anchor-id="low-level-tasks-2">Low-Level Tasks</h3>
+<ul>
+<li><strong>Compare:</strong> Contrast temporal patterns between the selected feature and motor UPDRS.</li>
+<li><strong>Characterize Trend:</strong> Observe average trajectories of selected voice features and motor UPDRS across time.</li>
+<li><strong>Filter:</strong> Restrict the data to selected voice feature, specific age ranges or sex groups to compare subpopulations.</li>
+<li><strong>Identify:</strong> Detect periodic oscillations that may precede increases in motor severity.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="image.png" class="img-fluid figure-img"></p>
+<figcaption>Embedded Screenshot</figcaption>
+</figure>
+</div>
+</section>
+<section id="channels-and-encoding" class="level3">
+<h3 class="anchored" data-anchor-id="channels-and-encoding">Channels and Encoding</h3>
+<ul>
+<li><strong>Position (x):</strong> <code>test_time</code> encodes progression across days, supporting temporal trend detection.</li>
+<li><strong>Position (y):</strong> Mean aggregated values for the selected voice feature or <code>motor_UPDRS</code>.</li>
+<li><strong>Color:</strong> Chosen feature used in the correlation panel; time-series plots use a consistent red tone to emphasize shape rather than grouping.</li>
+<li><strong>Length (bars):</strong> Correlation values at left show strength and direction of association with <code>motor_UPDRS</code>.</li>
+<li><strong>Opacity:</strong> Demographic filters dim non-selected groups to highlight relevant subpopulations.</li>
+</ul>
+</section>
+<section id="interactions-dmi-bi-directional" class="level3">
+<h3 class="anchored" data-anchor-id="interactions-dmi-bi-directional">Interactions (DMI + Bi-directional)</h3>
+<ul>
+<li><strong>Feature selection (DMI):</strong> Clicking a bar in the correlation chart updates both temporal plots to show that feature’s aggregated trajectory.</li>
+<li><strong>Demographic filters (DMI):</strong> Choosing an age bin or sex group instantly recalculates and updates the time-series view.</li>
+<li><strong>Time-brushing (bi-directional):</strong> Brushing a time window highlights the corresponding segments in both the feature-trajectory plot and the motor-severity trajectory, tightly linking feature fluctuations with changes in symptom severity.</li>
+</ul>
+</section>
+<section id="critique-of-the-view-3" class="level3">
+<h3 class="anchored" data-anchor-id="critique-of-the-view-3">Critique of the View</h3>
+<p>This view shows the overall patterns in the data without getting too messy from all the individual patient lines. The age and sex filters make it easy to compare different groups, and the correlation chart helps users know which feature they should look at first.</p>
+<p>One weakness is that averaging the data can hide some unusual patients or rare patterns, but it is still useful because our goal here is to understand the general trends in the population.</p>
+<hr>
+</section>
+</section>
+<section id="view-2-demographic-differences-in-motor-severity-and-voice-features" class="level2">
+<h2 class="anchored" data-anchor-id="view-2-demographic-differences-in-motor-severity-and-voice-features">View 2: Demographic Differences in Motor Severity and Voice Features</h2>
+<section id="questions" class="level3">
+<h3 class="anchored" data-anchor-id="questions">Questions</h3>
+<p>How do age and sex relate to UPDRS severity and different voice features, and do older patients or male and female patients show different or consistently higher symptom and biomarker patterns?</p>
+</section>
+<section id="low-level-tasks-3" class="level3">
+<h3 class="anchored" data-anchor-id="low-level-tasks-3">Low-Level Tasks</h3>
+<ul>
+<li><strong>Compare:</strong> Look at how many male vs female patients are in the dataset.</li>
+<li><strong>Correlate:</strong> See how the selected feature relates to <code>total_UPDRS</code> for each sex.</li>
+<li><strong>Identify:</strong> Check whether males or females show higher severity or different slopes.</li>
+<li><strong>Filter:</strong> Pick a sex group or a feature to explore more deeply.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="image-1.png" class="img-fluid figure-img"></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+</section>
+<section id="channels-encoding" class="level3">
+<h3 class="anchored" data-anchor-id="channels-encoding">Channels + Encoding</h3>
+<ul>
+<li><strong>Position (x/y):</strong> Scatterplot uses the selected feature on the x-axis and mean <code>total_UPDRS</code> on the y-axis.</li>
+<li><strong>Color:</strong> Sex is encoded with pink (Female) and blue (Male).</li>
+<li><strong>Length (bars):</strong> Bar heights show the number of patients by sex.</li>
+<li><strong>Line slope:</strong> Regression lines show how severity changes with the feature for each sex.</li>
+<li><strong>Opacity:</strong> In the time-series panel, only the selected sex is visible (other sex becomes transparent).</li>
+</ul>
+</section>
+<section id="interactions-dmi-bi-directional-1" class="level3">
+<h3 class="anchored" data-anchor-id="interactions-dmi-bi-directional-1">Interactions (DMI + Bi-Directional)</h3>
+<ul>
+<li><strong>Feature dropdown (DMI):</strong> Users pick any feature (motor, jitter, shimmer, RPDE, etc.), and the scatterplot updates with a new relationship.</li>
+<li><strong>Sex filter (DMI) (bidirectional):</strong> Clicking the bar chart selects Male or Female, updating all charts at once; The same occur when clicking on the timeseries curve, pointing to the selected sex group.</li>
+<li><strong>Time slider</strong> Adjusting the slider updates the UPDRS time-series to show only a chosen time window.</li>
+<li><em>Combined goal:</em> Together, these interactions let users explore “How does sex change the relationship between feature X and motor severity over time?”</li>
+</ul>
+</section>
+<section id="critique" class="level3">
+<h3 class="anchored" data-anchor-id="critique">Critique</h3>
+<p>This view makes it easy to compare males and females and see how each feature connects to UPDRS. The trend lines help show if one sex has a stronger relationship than the other, and the dropdown keeps everything clean instead of making many separate plots.</p>
+<p>One weakness is that we use subject averages, so we might miss some interesting within-patient changes, but for comparing the two groups, this simple view works well.</p>
+<hr>
+</section>
+</section>
+<section id="view-3-between-patient-variability-in-voice-features-and-severity" class="level2">
+<h2 class="anchored" data-anchor-id="view-3-between-patient-variability-in-voice-features-and-severity">View 3: Between-Patient Variability in Voice Features and Severity</h2>
+<section id="analytic-question" class="level3">
+<h3 class="anchored" data-anchor-id="analytic-question">Analytic Question</h3>
+<p>How much do different voice features vary across patients, and for any feature we select, do higher feature values relate to higher Total UPDRS, and do these patterns differ between male and female patients?</p>
+</section>
+<section id="low-level-tasks-4" class="level3">
+<h3 class="anchored" data-anchor-id="low-level-tasks-4">Low-Level Tasks</h3>
+<ul>
+<li><strong>Characterize Distribution:</strong> Measure how variable each voice feature is across subjects.</li>
+<li><strong>Filter:</strong> Select one feature from the bar chart to explore in detail.</li>
+<li><strong>Compare:</strong> Check if male and female patients show similar or different severity patterns.</li>
+<li><strong>Correlate:</strong> See whether patients with higher average feature values also show higher average <code>Total UPDRS</code>.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="image-2.png" class="img-fluid figure-img"></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+</section>
+<section id="channels-encodings" class="level3">
+<h3 class="anchored" data-anchor-id="channels-encodings">Channels + Encodings</h3>
+<p><strong>Bar chart (left):</strong> * <strong>Length:</strong> Shows between-subject standard deviation (bigger bar = more variable feature). * <strong>Color:</strong> Selected feature is highlighted in blue; others are gray.</p>
+<p><strong>Scatterplot (right):</strong> * <strong>X-position:</strong> Mean value of the selected feature for each subject. * <strong>Y-position:</strong> Subject’s mean <code>Total UPDRS</code>. * <strong>Color:</strong> Pink for females, blue for males to compare groups. * <strong>Opacity:</strong> Consistent, focuses attention on distributions across subjects.</p>
+</section>
+<section id="interactions-dmi" class="level3">
+<h3 class="anchored" data-anchor-id="interactions-dmi">Interactions (DMI)</h3>
+<ul>
+<li><strong>Feature selection (DMI):</strong> Clicking any bar updates the scatterplot to show only that voice feature’s relationship with severity.</li>
+<li><strong>Tooltips:</strong> Help users read exact mean values for each patient.</li>
+</ul>
+</section>
+<section id="critique-1" class="level3">
+<h3 class="anchored" data-anchor-id="critique-1">Critique</h3>
+<p>This view is nice because it shows which voice features are the most different between patients, and then lets us explore how each feature relates to severity. The point colors make it easy to compare males and females.</p>
+<p>One limitation is that we use subject averages, so we lose information about how a feature changes over time, but it keeps the view simple and good for comparing patients as a group.</p>
+<hr>
+</section>
+</section>
+<section id="individual-summary-3" class="level2">
+<h2 class="anchored" data-anchor-id="individual-summary-3">Individual Summary</h2>
+<p>For my part of the project, I looked at how different voice features connect to Parkinson’s severity and how these features change over time. First of all, I checked which vocal features actually relate to the motor scores. I found that voice features like RPDE, PPE, and HNR seem to change the most when symptoms get worse, so these features might be good early signals.</p>
+<p>I also looked at how these features evolve across time. Since the data is noisy and every patient has recordings at different moments, I showed aggregated trends of mean values instead of mixing all the individual lines together. I added simple filters for age and sex so users can compare different groups in an easy and interactive way.</p>
+<p>One thing I found interesting was designing the visualizations from the user’s perspective. I tried not to reveal everything at once, but instead let users explore and answer the analytic questions themselves. The goal was to guide them without forcing conclusions, so they can discover patterns naturally through interaction.</p>
+<p>Finally, I checked if any repeating or cyclical patterns exist in features like RPDE and PPE. I avoided smoothing the curves because it can hide important real-world fluctuations that might matter for early detection.</p>
+<p>Overall, I wanted my views to feel intuitive, interactive, and helpful for understanding how voice can act as a digital biomarker for Parkinson’s.</p>
+</section>
+<section id="final-summary-group-summary-of-project-deliverable" class="level2">
+<h2 class="anchored" data-anchor-id="final-summary-group-summary-of-project-deliverable">Final Summary: Group Summary of Project Deliverable</h2>
+<p>As a team, our shared goal was to understand how voice biomarkers relate to Parkinson’s disease severity and how these relationships change across patients, subgroups, and time. Although each of our inquiry themes focused on a different aspect of the dataset, together our views form a coherent story about how vocal irregularity features can help characterize severity and progression in Parkinson’s disease.</p>
+<p>One part of our project examined how markers of vocal irregularity, such as pitch variability, amplitude variability, signal predictability, and harmonics to noise balance, relate to motor severity. Through these views, we explored how these acoustic dimensions shift across low, medium, and high severity groups, and how these relationships differ by age and sex. This gave us a population level understanding of how voice features change as symptoms worsen.</p>
+<p>Another part of our work focused on how an individual patient’s voice profile compares to the rest of the cohort. These views helped us see which patients stand out from population trends and whether their acoustic patterns align with their observed severity or progression rate. This perspective added a more personalized layer to the analysis.</p>
+<p>We also looked at how voice biomarkers vary over time within patients and across patients. By examining temporal patterns in features like jitter and shimmer, as well as distributions of UPDRS values, we were able to observe stability, fluctuation, and variability in symptom progression. This longitudinal approach helped us understand not just where a patient is at one moment, but how their voice changes across multiple recordings.</p>
+<p>Finally, our team explored temporal dynamics and signal complexity in relation to demographic factors. These views examined whether age or sex groups show systematically different motor severity levels or voice feature patterns, and whether recurring or periodic acoustic changes appear over time. This allowed us to connect temporal shifts with patient characteristics and look for early indicators of progression.</p>
+<p>Together, our views support both broad exploration and detailed investigation. We can compare individual patients to the cohort, explore severity groups, examine demographic differences, and trace how biomarkers evolve over time. This combined approach helped us identify clear patterns, including increased vocal instability and noise in higher severity groups, meaningful demographic influences on voice features, and variability in how patients progress.</p>
+<p>Overall, our project provides a cohesive set of dashboards that help us understand how voice biomarkers relate to disease severity and how these patterns unfold across different patients and contexts. Our findings suggest that acoustic features carry clinically relevant information and have potential value for tracking Parkinson’s severity and progression.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

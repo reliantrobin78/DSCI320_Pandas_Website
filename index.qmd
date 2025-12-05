@@ -1,0 +1,48 @@
+---
+title: "Project Overview"
+---
+
+# Parkinson's Disease Voice Telemonitoring Dataset
+
+:::{.callout-note appearance="simple" icon=true}
+## Project Goal
+This dashboard explores how acoustic voice features relate to Parkinson's disease severity. The focus is not prediction, but **exploration of how these voice features shift across different levels of motor severity**.
+:::
+
+### Audience
+The intended audience for this dashboard includes **medical researchers, data scientists, and health-technology professionals** working with digital biomarkers and telemonitoring systems. 
+
+This phase of the project is designed for users who are:
+
+* Comfortable with interactive data visualizations.
+* Interested in exploring the relationship between acoustic voice features and disease progression.
+
+Because the dashboard uses linked brushing, programmatic filtering, and coordinated multiple views, it is also suitable for a **data-science audience** interested in multivariate visual analysis.
+
+### Dataset
+The dataset comes from a longitudinal Parkinson's telemonitoring study.
+
+| Metric | Count |
+| :--- | :--- |
+| **Recordings** | ~5,900 sustained vowels |
+| **Patients** | 42 individuals |
+| **Method** | Automated telemonitoring device |
+
+Each recording is paired with a motor severity score measured during the same clinical session. The extracted acoustic features include:
+
+* **Frequency variability:** Pitch-related measures.
+* **Amplitude variability:** Loudness-based instability.
+* **Harmonics-to-noise ratios:** A proxy for voice quality and vocal fold stability.
+* **Perturbation metrics:** Jitter, shimmer, and other fine-grained measures.
+* **Demographics:** Speaker-level data such as gender and ID.
+* **Clinical Scores:** Motor severity scores collected on the same day.
+
+---
+
+### Team Members
+* **Rohan**
+* **Zhanerke**
+* **Jibek**
+* **Drishti**
+
+*Use the navigation bar above to view our group report or individual contributions.*

@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>view3 – Parkinson's Telemonitoring</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-029b10fc0dc652dab2ec1ac156c1a037.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Parkinson’s Telemonitoring</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> <i class="bi bi-house-door-fill" role="img">
+</i> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../report/final_report.html"> <i class="bi bi-journal-richtext" role="img">
+</i> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-rohan" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle" role="img">
+</i> 
+ <span class="menu-text">Rohan</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-rohan">    
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Rohan/notebook/view1.html">
+ <span class="dropdown-text">View 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Rohan/notebook/view2.html">
+ <span class="dropdown-text">View 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Rohan/notebook/view3.html">
+ <span class="dropdown-text">View 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Rohan/notebook/novelviz.pdf"><i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="dropdown-text">Design Sketches (PDF)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-zhanerke" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle" role="img">
+</i> 
+ <span class="menu-text">Zhanerke</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-zhanerke">    
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Zhanerke/notebook/view1.html">
+ <span class="dropdown-text">View 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Zhanerke/notebook/view2.html">
+ <span class="dropdown-text">View 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Zhanerke/notebook/view3.html">
+ <span class="dropdown-text">View 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Zhanerke/notebook/novelviz.pdf"><i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="dropdown-text">Design Sketches (PDF)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-jibek" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle" role="img">
+</i> 
+ <span class="menu-text">Jibek</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-jibek">    
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Jibek/notebook/view1.html">
+ <span class="dropdown-text">View 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Jibek/notebook/view2.html">
+ <span class="dropdown-text">View 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Jibek/notebook/view3.html">
+ <span class="dropdown-text">View 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Jibek/notebook/novelviz.pdf"><i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="dropdown-text">Design Sketches (PDF)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-drishti" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-person-circle" role="img">
+</i> 
+ <span class="menu-text">Drishti</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-drishti">    
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Drishti/notebook/view1.html">
+ <span class="dropdown-text">View 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Drishti/notebook/view2.html">
+ <span class="dropdown-text">View 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Drishti/notebook/view3.html">
+ <span class="dropdown-text">View 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../analysis/Drishti/notebook/novelviz.pdf"><i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="dropdown-text">Design Sketches (PDF)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/YOUR_USERNAME/REPO_NAME"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div id="3313436c" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-stdout">
+<div class="ansi-escaped-output">
+<pre>Requirement already satisfied: ucimlrepo in /Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/lib/python3.9/site-packages (0.0.7)
+
+Requirement already satisfied: pandas&gt;=1.0.0 in /Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/lib/python3.9/site-packages (from ucimlrepo) (2.3.3)
+
+Requirement already satisfied: certifi&gt;=2020.12.5 in /Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/lib/python3.9/site-packages (from ucimlrepo) (2025.11.12)
+
+Requirement already satisfied: tzdata&gt;=2022.7 in /Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/lib/python3.9/site-packages (from pandas&gt;=1.0.0-&gt;ucimlrepo) (2025.2)
+
+Requirement already satisfied: pytz&gt;=2020.1 in /Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/lib/python3.9/site-packages (from pandas&gt;=1.0.0-&gt;ucimlrepo) (2025.2)
+
+Requirement already satisfied: numpy&gt;=1.22.4 in /Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/lib/python3.9/site-packages (from pandas&gt;=1.0.0-&gt;ucimlrepo) (2.0.2)
+
+Requirement already satisfied: python-dateutil&gt;=2.8.2 in /Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/lib/python3.9/site-packages (from pandas&gt;=1.0.0-&gt;ucimlrepo) (2.9.0.post0)
+
+Requirement already satisfied: six&gt;=1.5 in /Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/lib/python3.9/site-packages (from python-dateutil&gt;=2.8.2-&gt;pandas&gt;=1.0.0-&gt;ucimlrepo) (1.17.0)
+
+<span class="ansi-yellow-fg">WARNING: You are using pip version 21.2.4; however, version 25.3 is available.
+
+You should consider upgrading via the '/Users/jannerzhumash/Desktop/pandas/project-team_pandas/dsci/bin/python3 -m pip install --upgrade pip' command.</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="99864f89" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<pre><code>DataTransformerRegistry.enable('default')</code></pre>
+</div>
+</div>
+<div id="99cb1479" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">subject#</th>
+<th data-quarto-table-cell-role="th">age</th>
+<th data-quarto-table-cell-role="th">test_time</th>
+<th data-quarto-table-cell-role="th">Jitter(%)</th>
+<th data-quarto-table-cell-role="th">Jitter(Abs)</th>
+<th data-quarto-table-cell-role="th">Jitter:RAP</th>
+<th data-quarto-table-cell-role="th">Jitter:PPQ5</th>
+<th data-quarto-table-cell-role="th">Jitter:DDP</th>
+<th data-quarto-table-cell-role="th">Shimmer</th>
+<th data-quarto-table-cell-role="th">Shimmer(dB)</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">Shimmer:APQ11</th>
+<th data-quarto-table-cell-role="th">Shimmer:DDA</th>
+<th data-quarto-table-cell-role="th">NHR</th>
+<th data-quarto-table-cell-role="th">HNR</th>
+<th data-quarto-table-cell-role="th">RPDE</th>
+<th data-quarto-table-cell-role="th">DFA</th>
+<th data-quarto-table-cell-role="th">PPE</th>
+<th data-quarto-table-cell-role="th">sex</th>
+<th data-quarto-table-cell-role="th">motor_UPDRS</th>
+<th data-quarto-table-cell-role="th">total_UPDRS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>72</td>
+<td>5.6431</td>
+<td>0.00662</td>
+<td>0.000034</td>
+<td>0.00401</td>
+<td>0.00317</td>
+<td>0.01204</td>
+<td>0.02565</td>
+<td>0.230</td>
+<td>...</td>
+<td>0.01662</td>
+<td>0.04314</td>
+<td>0.014290</td>
+<td>21.640</td>
+<td>0.41888</td>
+<td>0.54842</td>
+<td>0.16006</td>
+<td>0</td>
+<td>28.199</td>
+<td>34.398</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1</td>
+<td>72</td>
+<td>12.6660</td>
+<td>0.00300</td>
+<td>0.000017</td>
+<td>0.00132</td>
+<td>0.00150</td>
+<td>0.00395</td>
+<td>0.02024</td>
+<td>0.179</td>
+<td>...</td>
+<td>0.01689</td>
+<td>0.02982</td>
+<td>0.011112</td>
+<td>27.183</td>
+<td>0.43493</td>
+<td>0.56477</td>
+<td>0.10810</td>
+<td>0</td>
+<td>28.447</td>
+<td>34.894</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1</td>
+<td>72</td>
+<td>19.6810</td>
+<td>0.00481</td>
+<td>0.000025</td>
+<td>0.00205</td>
+<td>0.00208</td>
+<td>0.00616</td>
+<td>0.01675</td>
+<td>0.181</td>
+<td>...</td>
+<td>0.01458</td>
+<td>0.02202</td>
+<td>0.020220</td>
+<td>23.047</td>
+<td>0.46222</td>
+<td>0.54405</td>
+<td>0.21014</td>
+<td>0</td>
+<td>28.695</td>
+<td>35.389</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1</td>
+<td>72</td>
+<td>25.6470</td>
+<td>0.00528</td>
+<td>0.000027</td>
+<td>0.00191</td>
+<td>0.00264</td>
+<td>0.00573</td>
+<td>0.02309</td>
+<td>0.327</td>
+<td>...</td>
+<td>0.01963</td>
+<td>0.03317</td>
+<td>0.027837</td>
+<td>24.445</td>
+<td>0.48730</td>
+<td>0.57794</td>
+<td>0.33277</td>
+<td>0</td>
+<td>28.905</td>
+<td>35.810</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1</td>
+<td>72</td>
+<td>33.6420</td>
+<td>0.00335</td>
+<td>0.000020</td>
+<td>0.00093</td>
+<td>0.00130</td>
+<td>0.00278</td>
+<td>0.01703</td>
+<td>0.176</td>
+<td>...</td>
+<td>0.01819</td>
+<td>0.02036</td>
+<td>0.011625</td>
+<td>26.126</td>
+<td>0.47188</td>
+<td>0.56122</td>
+<td>0.19361</td>
+<td>0</td>
+<td>29.187</td>
+<td>36.375</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 22 columns</p>
+</div>
+</div>
+</div>
+<div id="477784ca" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 5875 entries, 0 to 5874
+Data columns (total 22 columns):
+ #   Column         Non-Null Count  Dtype  
+---  ------         --------------  -----  
+ 0   subject#       5875 non-null   int64  
+ 1   age            5875 non-null   int64  
+ 2   test_time      5875 non-null   float64
+ 3   Jitter(%)      5875 non-null   float64
+ 4   Jitter(Abs)    5875 non-null   float64
+ 5   Jitter:RAP     5875 non-null   float64
+ 6   Jitter:PPQ5    5875 non-null   float64
+ 7   Jitter:DDP     5875 non-null   float64
+ 8   Shimmer        5875 non-null   float64
+ 9   Shimmer(dB)    5875 non-null   float64
+ 10  Shimmer:APQ3   5875 non-null   float64
+ 11  Shimmer:APQ5   5875 non-null   float64
+ 12  Shimmer:APQ11  5875 non-null   float64
+ 13  Shimmer:DDA    5875 non-null   float64
+ 14  NHR            5875 non-null   float64
+ 15  HNR            5875 non-null   float64
+ 16  RPDE           5875 non-null   float64
+ 17  DFA            5875 non-null   float64
+ 18  PPE            5875 non-null   float64
+ 19  sex            5875 non-null   int64  
+ 20  motor_UPDRS    5875 non-null   float64
+ 21  total_UPDRS    5875 non-null   float64
+dtypes: float64(19), int64(3)
+memory usage: 1009.9 KB</code></pre>
+</div>
+</div>
+<div id="76b5739f" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display" data-execution_count="13">
+
+<style>
+  #altair-viz-e5f121c72f184e6f9910500813db48d7.vega-embed {
+    width: 100%;
+    display: flex;
+  }
+
+  #altair-viz-e5f121c72f184e6f9910500813db48d7.vega-embed details,
+  #altair-viz-e5f121c72f184e6f9910500813db48d7.vega-embed details summary {
+    position: relative;
+  }
+</style>
+<div id="altair-viz-e5f121c72f184e6f9910500813db48d7"></div>
+<script type="text/javascript">
+  var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
+  (function(spec, embedOpt){
+    let outputDiv = document.currentScript.previousElementSibling;
+    if (outputDiv.id !== "altair-viz-e5f121c72f184e6f9910500813db48d7") {
+      outputDiv = document.getElementById("altair-viz-e5f121c72f184e6f9910500813db48d7");
+    }
+
+    const paths = {
+      "vega": "https://cdn.jsdelivr.net/npm/vega@6?noext",
+      "vega-lib": "https://cdn.jsdelivr.net/npm/vega-lib?noext",
+      "vega-lite": "https://cdn.jsdelivr.net/npm/vega-lite@6.1.0?noext",
+      "vega-embed": "https://cdn.jsdelivr.net/npm/vega-embed@7?noext",
+    };
+
+    function maybeLoadScript(lib, version) {
+      var key = `${lib.replace("-", "")}_version`;
+      return (VEGA_DEBUG[key] == version) ?
+        Promise.resolve(paths[lib]) :
+        new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          document.getElementsByTagName("head")[0].appendChild(s);
+          s.async = true;
+          s.onload = () => {
+            VEGA_DEBUG[key] = version;
+            return resolve(paths[lib]);
+          };
+          s.onerror = () => reject(`Error loading script: ${paths[lib]}`);
+          s.src = paths[lib];
+        });
+    }
+
+    function showError(err) {
+      outputDiv.innerHTML = `<div class="error" style="color:red;">${err}</div>`;
+      throw err;
+    }
+
+    function displayChart(vegaEmbed) {
+      vegaEmbed(outputDiv, spec, embedOpt)
+        .catch(err => showError(`Javascript Error: ${err.message}<br>This usually means there's a typo in your chart specification. See the javascript console for the full traceback.`));
+    }
+
+    if(typeof define === "function" && define.amd) {
+      requirejs.config({paths});
+      let deps = ["vega-embed"];
+      require(deps, displayChart, err => showError(`Error loading script: ${err.message}`));
+    } else {
+      maybeLoadScript("vega", "6")
+        .then(() => maybeLoadScript("vega-lite", "6.1.0"))
+        .then(() => maybeLoadScript("vega-embed", "7"))
+        .catch(showError)
+        .then(() => displayChart(vegaEmbed));
+    }
+  })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "hconcat": [{"data": {"name": "data-9f74ad3377acf99599b70ed0dc2af0cb"}, "mark": {"type": "bar"}, "encoding": {"color": {"condition": {"param": "FeatureSelect", "value": "darkgrey"}, "value": "lightgray"}, "tooltip": [{"field": "feature", "title": "Feature", "type": "nominal"}, {"field": "std", "format": ".4f", "title": "Between-subject SD", "type": "quantitative"}], "x": {"field": "std", "title": "Between-subject SD of subject mean", "type": "quantitative"}, "y": {"field": "feature", "sort": "-x", "title": "Voice feature", "type": "nominal"}}, "height": 350, "name": "view_c8cd6b161b290c62_0", "title": "Overall variability of voice features (by subject)", "width": 320}, {"data": {"name": "data-018adc79531feac91e3ae55b908d4855"}, "mark": {"type": "circle", "opacity": 0.8, "size": 70}, "encoding": {"color": {"field": "sex", "scale": {"domain": [0, 1], "range": ["#4C72B0", "#DD5A8C"]}, "title": "Sex", "type": "nominal"}, "tooltip": [{"field": "subject#", "title": "Subject", "type": "nominal"}, {"field": "feature", "title": "Feature", "type": "nominal"}, {"field": "mean_feature_value", "format": ".4f", "title": "Mean feature", "type": "quantitative"}, {"field": "total_UPDRS", "format": ".2f", "title": "Mean Total UPDRS", "type": "quantitative"}], "x": {"field": "mean_feature_value", "title": "Subject mean of selected feature", "type": "quantitative"}, "y": {"field": "total_UPDRS", "title": "Subject mean Total UPDRS (severity)", "type": "quantitative"}}, "height": 350, "title": "Subject-level feature mean vs mean Total UPDRS", "transform": [{"filter": {"param": "FeatureSelect"}}], "width": 320}], "params": [{"name": "FeatureSelect", "select": {"type": "point", "fields": ["feature"]}, "views": ["view_c8cd6b161b290c62_0"]}], "title": {"text": "Demographic Differences in Motor Severity and Voice Features", "fontSize": 20, "fontWeight": "bold", "anchor": "start"}, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-9f74ad3377acf99599b70ed0dc2af0cb": [{"feature": "RPDE", "std": 0.07332347626339622}, {"feature": "PPE", "std": 0.06609141293637384}, {"feature": "DFA", "std": 0.06294384684235306}, {"feature": "NHR", "std": 0.047034766244074336}, {"feature": "Shimmer", "std": 0.020109208752475308}, {"feature": "Jitter(%)", "std": 0.0033195674351258106}], "data-018adc79531feac91e3ae55b908d4855": [{"subject#": 1, "total_UPDRS": 40.73320134228188, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.004283959731543625}, {"subject#": 2, "total_UPDRS": 16.284013793103448, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.006720689655172414}, {"subject#": 3, "total_UPDRS": 33.359701388888894, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.003318194444444445}, {"subject#": 4, "total_UPDRS": 23.587321167883214, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.004967007299270073}, {"subject#": 5, "total_UPDRS": 41.85398717948718, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.004936602564102564}, {"subject#": 6, "total_UPDRS": 41.33792948717949, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.006001410256410257}, {"subject#": 7, "total_UPDRS": 23.0688198757764, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.00625832298136646}, {"subject#": 8, "total_UPDRS": 25.88702, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.006693333333333333}, {"subject#": 9, "total_UPDRS": 25.076730263157895, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.010554013157894736}, {"subject#": 10, "total_UPDRS": 19.854675675675676, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.005555135135135135}, {"subject#": 11, "total_UPDRS": 22.86285507246377, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.003711231884057971}, {"subject#": 12, "total_UPDRS": 24.141766355140184, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.004503271028037383}, {"subject#": 13, "total_UPDRS": 27.835839285714286, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.004899553571428571}, {"subject#": 14, "total_UPDRS": 18.016573529411765, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.0036441911764705883}, {"subject#": 15, "total_UPDRS": 19.880881118881117, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.0030496503496503496}, {"subject#": 16, "total_UPDRS": 18.555108695652173, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.006537971014492754}, {"subject#": 17, "total_UPDRS": 31.938069444444448, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.0036681944444444444}, {"subject#": 18, "total_UPDRS": 7.300970634920635, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.004329206349206349}, {"subject#": 19, "total_UPDRS": 26.162054263565892, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.01151891472868217}, {"subject#": 20, "total_UPDRS": 16.93094776119403, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.006120522388059702}, {"subject#": 21, "total_UPDRS": 40.14026016260163, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.006555691056910569}, {"subject#": 22, "total_UPDRS": 10.96509375, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.002471071428571429}, {"subject#": 23, "total_UPDRS": 25.461260869565216, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.0043918115942028985}, {"subject#": 24, "total_UPDRS": 18.275608974358974, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.005279423076923077}, {"subject#": 25, "total_UPDRS": 48.64142361111111, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.005524166666666667}, {"subject#": 26, "total_UPDRS": 31.332246153846153, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.008408153846153845}, {"subject#": 27, "total_UPDRS": 15.433992248062017, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.004742248062015504}, {"subject#": 28, "total_UPDRS": 34.88738805970149, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.007837238805970148}, {"subject#": 29, "total_UPDRS": 31.5055, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.0040759523809523815}, {"subject#": 30, "total_UPDRS": 36.9028253968254, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.0064463492063492065}, {"subject#": 31, "total_UPDRS": 29.559146153846154, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.009570153846153846}, {"subject#": 32, "total_UPDRS": 13.038624752475249, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.003678910891089109}, {"subject#": 33, "total_UPDRS": 30.46006666666667, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.0055919259259259255}, {"subject#": 34, "total_UPDRS": 32.31774534161491, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.005521180124223602}, {"subject#": 35, "total_UPDRS": 54.2531090909091, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.006056}, {"subject#": 36, "total_UPDRS": 30.42368992248062, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.023089147286821706}, {"subject#": 37, "total_UPDRS": 41.6163, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.004755071428571429}, {"subject#": 38, "total_UPDRS": 26.808973154362416, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.005611073825503355}, {"subject#": 39, "total_UPDRS": 40.10299300699301, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.00740965034965035}, {"subject#": 40, "total_UPDRS": 25.95357042253521, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.006117676056338028}, {"subject#": 41, "total_UPDRS": 42.601660606060605, "sex": 1, "feature": "Jitter(%)", "mean_feature_value": 0.009208363636363636}, {"subject#": 42, "total_UPDRS": 33.23603333333333, "sex": 0, "feature": "Jitter(%)", "mean_feature_value": 0.004896866666666667}, {"subject#": 1, "total_UPDRS": 40.73320134228188, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.02146315436241611}, {"subject#": 2, "total_UPDRS": 16.284013793103448, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.04196379310344828}, {"subject#": 3, "total_UPDRS": 33.359701388888894, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.015841458333333332}, {"subject#": 4, "total_UPDRS": 23.587321167883214, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.053324160583941606}, {"subject#": 5, "total_UPDRS": 41.85398717948718, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.0369125}, {"subject#": 6, "total_UPDRS": 41.33792948717949, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.041060641025641026}, {"subject#": 7, "total_UPDRS": 23.0688198757764, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.030692546583850934}, {"subject#": 8, "total_UPDRS": 25.88702, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.032741}, {"subject#": 9, "total_UPDRS": 25.076730263157895, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.033897631578947374}, {"subject#": 10, "total_UPDRS": 19.854675675675676, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.022733581081081082}, {"subject#": 11, "total_UPDRS": 22.86285507246377, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.02314340579710145}, {"subject#": 12, "total_UPDRS": 24.141766355140184, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.022782897196261684}, {"subject#": 13, "total_UPDRS": 27.835839285714286, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.02892830357142857}, {"subject#": 14, "total_UPDRS": 18.016573529411765, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.01526610294117647}, {"subject#": 15, "total_UPDRS": 19.880881118881117, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.018278881118881117}, {"subject#": 16, "total_UPDRS": 18.555108695652173, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.034922028985507246}, {"subject#": 17, "total_UPDRS": 31.938069444444448, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.020263333333333335}, {"subject#": 18, "total_UPDRS": 7.300970634920635, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.026931190476190477}, {"subject#": 19, "total_UPDRS": 26.162054263565892, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.03632782945736434}, {"subject#": 20, "total_UPDRS": 16.93094776119403, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.031858358208955224}, {"subject#": 21, "total_UPDRS": 40.14026016260163, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.0500350406504065}, {"subject#": 22, "total_UPDRS": 10.96509375, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.01430392857142857}, {"subject#": 23, "total_UPDRS": 25.461260869565216, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.023115797101449273}, {"subject#": 24, "total_UPDRS": 18.275608974358974, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.044213076923076924}, {"subject#": 25, "total_UPDRS": 48.64142361111111, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.030539583333333335}, {"subject#": 26, "total_UPDRS": 31.332246153846153, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.05375753846153846}, {"subject#": 27, "total_UPDRS": 15.433992248062017, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.02794612403100775}, {"subject#": 28, "total_UPDRS": 34.88738805970149, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.03071231343283582}, {"subject#": 29, "total_UPDRS": 31.5055, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.034094345238095236}, {"subject#": 30, "total_UPDRS": 36.9028253968254, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.020013174603174602}, {"subject#": 31, "total_UPDRS": 29.559146153846154, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.04821830769230769}, {"subject#": 32, "total_UPDRS": 13.038624752475249, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.01940930693069307}, {"subject#": 33, "total_UPDRS": 30.46006666666667, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.04581096296296296}, {"subject#": 34, "total_UPDRS": 32.31774534161491, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.019420434782608697}, {"subject#": 35, "total_UPDRS": 54.2531090909091, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.041820666666666666}, {"subject#": 36, "total_UPDRS": 30.42368992248062, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.14307612403100775}, {"subject#": 37, "total_UPDRS": 41.6163, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.029372642857142858}, {"subject#": 38, "total_UPDRS": 26.808973154362416, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.0320834899328859}, {"subject#": 39, "total_UPDRS": 40.10299300699301, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.03227020979020979}, {"subject#": 40, "total_UPDRS": 25.95357042253521, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.03570774647887324}, {"subject#": 41, "total_UPDRS": 42.601660606060605, "sex": 1, "feature": "Shimmer", "mean_feature_value": 0.03789278787878787}, {"subject#": 42, "total_UPDRS": 33.23603333333333, "sex": 0, "feature": "Shimmer", "mean_feature_value": 0.02653166666666667}, {"subject#": 1, "total_UPDRS": 40.73320134228188, "sex": 0, "feature": "NHR", "mean_feature_value": 0.01807553691275168}, {"subject#": 2, "total_UPDRS": 16.284013793103448, "sex": 0, "feature": "NHR", "mean_feature_value": 0.025088758620689655}, {"subject#": 3, "total_UPDRS": 33.359701388888894, "sex": 0, "feature": "NHR", "mean_feature_value": 0.010999215277777778}, {"subject#": 4, "total_UPDRS": 23.587321167883214, "sex": 0, "feature": "NHR", "mean_feature_value": 0.03169466423357664}, {"subject#": 5, "total_UPDRS": 41.85398717948718, "sex": 0, "feature": "NHR", "mean_feature_value": 0.02377953846153846}, {"subject#": 6, "total_UPDRS": 41.33792948717949, "sex": 0, "feature": "NHR", "mean_feature_value": 0.026719647435897435}, {"subject#": 7, "total_UPDRS": 23.0688198757764, "sex": 0, "feature": "NHR", "mean_feature_value": 0.028378875776397514}, {"subject#": 8, "total_UPDRS": 25.88702, "sex": 1, "feature": "NHR", "mean_feature_value": 0.051060140000000004}, {"subject#": 9, "total_UPDRS": 25.076730263157895, "sex": 0, "feature": "NHR", "mean_feature_value": 0.03444006578947369}, {"subject#": 10, "total_UPDRS": 19.854675675675676, "sex": 0, "feature": "NHR", "mean_feature_value": 0.02775352702702703}, {"subject#": 11, "total_UPDRS": 22.86285507246377, "sex": 0, "feature": "NHR", "mean_feature_value": 0.012362485507246378}, {"subject#": 12, "total_UPDRS": 24.141766355140184, "sex": 0, "feature": "NHR", "mean_feature_value": 0.01872014953271028}, {"subject#": 13, "total_UPDRS": 27.835839285714286, "sex": 1, "feature": "NHR", "mean_feature_value": 0.026679732142857144}, {"subject#": 14, "total_UPDRS": 18.016573529411765, "sex": 1, "feature": "NHR", "mean_feature_value": 0.014015125}, {"subject#": 15, "total_UPDRS": 19.880881118881117, "sex": 0, "feature": "NHR", "mean_feature_value": 0.009869643356643356}, {"subject#": 16, "total_UPDRS": 18.555108695652173, "sex": 0, "feature": "NHR", "mean_feature_value": 0.02390836956521739}, {"subject#": 17, "total_UPDRS": 31.938069444444448, "sex": 1, "feature": "NHR", "mean_feature_value": 0.013465701388888888}, {"subject#": 18, "total_UPDRS": 7.300970634920635, "sex": 0, "feature": "NHR", "mean_feature_value": 0.014187833333333332}, {"subject#": 19, "total_UPDRS": 26.162054263565892, "sex": 0, "feature": "NHR", "mean_feature_value": 0.03885159689922481}, {"subject#": 20, "total_UPDRS": 16.93094776119403, "sex": 0, "feature": "NHR", "mean_feature_value": 0.014880335820895521}, {"subject#": 21, "total_UPDRS": 40.14026016260163, "sex": 0, "feature": "NHR", "mean_feature_value": 0.03841450406504065}, {"subject#": 22, "total_UPDRS": 10.96509375, "sex": 1, "feature": "NHR", "mean_feature_value": 0.008135535714285715}, {"subject#": 23, "total_UPDRS": 25.461260869565216, "sex": 1, "feature": "NHR", "mean_feature_value": 0.011311630434782609}, {"subject#": 24, "total_UPDRS": 18.275608974358974, "sex": 0, "feature": "NHR", "mean_feature_value": 0.03788141025641026}, {"subject#": 25, "total_UPDRS": 48.64142361111111, "sex": 0, "feature": "NHR", "mean_feature_value": 0.028451541666666667}, {"subject#": 26, "total_UPDRS": 31.332246153846153, "sex": 0, "feature": "NHR", "mean_feature_value": 0.04185376923076923}, {"subject#": 27, "total_UPDRS": 15.433992248062017, "sex": 1, "feature": "NHR", "mean_feature_value": 0.011200255813953489}, {"subject#": 28, "total_UPDRS": 34.88738805970149, "sex": 1, "feature": "NHR", "mean_feature_value": 0.022481097014925372}, {"subject#": 29, "total_UPDRS": 31.5055, "sex": 0, "feature": "NHR", "mean_feature_value": 0.018230726190476193}, {"subject#": 30, "total_UPDRS": 36.9028253968254, "sex": 0, "feature": "NHR", "mean_feature_value": 0.022885277777777775}, {"subject#": 31, "total_UPDRS": 29.559146153846154, "sex": 0, "feature": "NHR", "mean_feature_value": 0.025658446153846156}, {"subject#": 32, "total_UPDRS": 13.038624752475249, "sex": 1, "feature": "NHR", "mean_feature_value": 0.015143871287128713}, {"subject#": 33, "total_UPDRS": 30.46006666666667, "sex": 1, "feature": "NHR", "mean_feature_value": 0.03280746666666667}, {"subject#": 34, "total_UPDRS": 32.31774534161491, "sex": 0, "feature": "NHR", "mean_feature_value": 0.02151416149068323}, {"subject#": 35, "total_UPDRS": 54.2531090909091, "sex": 0, "feature": "NHR", "mean_feature_value": 0.017620848484848482}, {"subject#": 36, "total_UPDRS": 30.42368992248062, "sex": 1, "feature": "NHR", "mean_feature_value": 0.3215447519379845}, {"subject#": 37, "total_UPDRS": 41.6163, "sex": 1, "feature": "NHR", "mean_feature_value": 0.03479645}, {"subject#": 38, "total_UPDRS": 26.808973154362416, "sex": 0, "feature": "NHR", "mean_feature_value": 0.026207872483221477}, {"subject#": 39, "total_UPDRS": 40.10299300699301, "sex": 0, "feature": "NHR", "mean_feature_value": 0.04474902097902098}, {"subject#": 40, "total_UPDRS": 25.95357042253521, "sex": 1, "feature": "NHR", "mean_feature_value": 0.038392084507042255}, {"subject#": 41, "total_UPDRS": 42.601660606060605, "sex": 1, "feature": "NHR", "mean_feature_value": 0.049955684848484845}, {"subject#": 42, "total_UPDRS": 33.23603333333333, "sex": 0, "feature": "NHR", "mean_feature_value": 0.025926966666666666}, {"subject#": 1, "total_UPDRS": 40.73320134228188, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.46911785234899334}, {"subject#": 2, "total_UPDRS": 16.284013793103448, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.520451172413793}, {"subject#": 3, "total_UPDRS": 33.359701388888894, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.429376875}, {"subject#": 4, "total_UPDRS": 23.587321167883214, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.6475124817518249}, {"subject#": 5, "total_UPDRS": 41.85398717948718, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5820190384615385}, {"subject#": 6, "total_UPDRS": 41.33792948717949, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.531010641025641}, {"subject#": 7, "total_UPDRS": 23.0688198757764, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5954113664596273}, {"subject#": 8, "total_UPDRS": 25.88702, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.5051658666666666}, {"subject#": 9, "total_UPDRS": 25.076730263157895, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.6195111842105263}, {"subject#": 10, "total_UPDRS": 19.854675675675676, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5786983108108108}, {"subject#": 11, "total_UPDRS": 22.86285507246377, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.45790318840579713}, {"subject#": 12, "total_UPDRS": 24.141766355140184, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5682859813084112}, {"subject#": 13, "total_UPDRS": 27.835839285714286, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.4911617857142857}, {"subject#": 14, "total_UPDRS": 18.016573529411765, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.3811885294117647}, {"subject#": 15, "total_UPDRS": 19.880881118881117, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.4818302797202797}, {"subject#": 16, "total_UPDRS": 18.555108695652173, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.6027399999999999}, {"subject#": 17, "total_UPDRS": 31.938069444444448, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.4813875}, {"subject#": 18, "total_UPDRS": 7.300970634920635, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.4459684920634921}, {"subject#": 19, "total_UPDRS": 26.162054263565892, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5719491472868218}, {"subject#": 20, "total_UPDRS": 16.93094776119403, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.4788989552238806}, {"subject#": 21, "total_UPDRS": 40.14026016260163, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5915536585365854}, {"subject#": 22, "total_UPDRS": 10.96509375, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.3967805357142857}, {"subject#": 23, "total_UPDRS": 25.461260869565216, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.44115014492753624}, {"subject#": 24, "total_UPDRS": 18.275608974358974, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5987082051282052}, {"subject#": 25, "total_UPDRS": 48.64142361111111, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.6282204166666667}, {"subject#": 26, "total_UPDRS": 31.332246153846153, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.6588189230769231}, {"subject#": 27, "total_UPDRS": 15.433992248062017, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.4999710852713178}, {"subject#": 28, "total_UPDRS": 34.88738805970149, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.5993863432835821}, {"subject#": 29, "total_UPDRS": 31.5055, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.48470196428571427}, {"subject#": 30, "total_UPDRS": 36.9028253968254, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.6111912698412698}, {"subject#": 31, "total_UPDRS": 29.559146153846154, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5667823846153845}, {"subject#": 32, "total_UPDRS": 13.038624752475249, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.5128140594059406}, {"subject#": 33, "total_UPDRS": 30.46006666666667, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.5333968888888888}, {"subject#": 34, "total_UPDRS": 32.31774534161491, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.6383705590062112}, {"subject#": 35, "total_UPDRS": 54.2531090909091, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.49300975757575755}, {"subject#": 36, "total_UPDRS": 30.42368992248062, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.7025236434108527}, {"subject#": 37, "total_UPDRS": 41.6163, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.5006025}, {"subject#": 38, "total_UPDRS": 26.808973154362416, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.550214966442953}, {"subject#": 39, "total_UPDRS": 40.10299300699301, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.538089020979021}, {"subject#": 40, "total_UPDRS": 25.95357042253521, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.5704258450704226}, {"subject#": 41, "total_UPDRS": 42.601660606060605, "sex": 1, "feature": "RPDE", "mean_feature_value": 0.6020986666666667}, {"subject#": 42, "total_UPDRS": 33.23603333333333, "sex": 0, "feature": "RPDE", "mean_feature_value": 0.5422498}, {"subject#": 1, "total_UPDRS": 40.73320134228188, "sex": 0, "feature": "DFA", "mean_feature_value": 0.5582486577181208}, {"subject#": 2, "total_UPDRS": 16.284013793103448, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7559655862068966}, {"subject#": 3, "total_UPDRS": 33.359701388888894, "sex": 0, "feature": "DFA", "mean_feature_value": 0.5682955555555556}, {"subject#": 4, "total_UPDRS": 23.587321167883214, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6323297810218979}, {"subject#": 5, "total_UPDRS": 41.85398717948718, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6380039102564102}, {"subject#": 6, "total_UPDRS": 41.33792948717949, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6427128205128205}, {"subject#": 7, "total_UPDRS": 23.0688198757764, "sex": 0, "feature": "DFA", "mean_feature_value": 0.5968190062111801}, {"subject#": 8, "total_UPDRS": 25.88702, "sex": 1, "feature": "DFA", "mean_feature_value": 0.6334973333333334}, {"subject#": 9, "total_UPDRS": 25.076730263157895, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7527828289473684}, {"subject#": 10, "total_UPDRS": 19.854675675675676, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6319637837837838}, {"subject#": 11, "total_UPDRS": 22.86285507246377, "sex": 0, "feature": "DFA", "mean_feature_value": 0.623556304347826}, {"subject#": 12, "total_UPDRS": 24.141766355140184, "sex": 0, "feature": "DFA", "mean_feature_value": 0.5989852336448598}, {"subject#": 13, "total_UPDRS": 27.835839285714286, "sex": 1, "feature": "DFA", "mean_feature_value": 0.5893991964285714}, {"subject#": 14, "total_UPDRS": 18.016573529411765, "sex": 1, "feature": "DFA", "mean_feature_value": 0.6208931617647059}, {"subject#": 15, "total_UPDRS": 19.880881118881117, "sex": 0, "feature": "DFA", "mean_feature_value": 0.5949276223776224}, {"subject#": 16, "total_UPDRS": 18.555108695652173, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6993119565217392}, {"subject#": 17, "total_UPDRS": 31.938069444444448, "sex": 1, "feature": "DFA", "mean_feature_value": 0.6001486805555555}, {"subject#": 18, "total_UPDRS": 7.300970634920635, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6335923809523809}, {"subject#": 19, "total_UPDRS": 26.162054263565892, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7196572093023256}, {"subject#": 20, "total_UPDRS": 16.93094776119403, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7712226119402985}, {"subject#": 21, "total_UPDRS": 40.14026016260163, "sex": 0, "feature": "DFA", "mean_feature_value": 0.645749349593496}, {"subject#": 22, "total_UPDRS": 10.96509375, "sex": 1, "feature": "DFA", "mean_feature_value": 0.6263037499999999}, {"subject#": 23, "total_UPDRS": 25.461260869565216, "sex": 1, "feature": "DFA", "mean_feature_value": 0.6887635507246377}, {"subject#": 24, "total_UPDRS": 18.275608974358974, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7437335256410257}, {"subject#": 25, "total_UPDRS": 48.64142361111111, "sex": 0, "feature": "DFA", "mean_feature_value": 0.5861352083333333}, {"subject#": 26, "total_UPDRS": 31.332246153846153, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7051366923076924}, {"subject#": 27, "total_UPDRS": 15.433992248062017, "sex": 1, "feature": "DFA", "mean_feature_value": 0.7287748062015503}, {"subject#": 28, "total_UPDRS": 34.88738805970149, "sex": 1, "feature": "DFA", "mean_feature_value": 0.7291355970149254}, {"subject#": 29, "total_UPDRS": 31.5055, "sex": 0, "feature": "DFA", "mean_feature_value": 0.630973869047619}, {"subject#": 30, "total_UPDRS": 36.9028253968254, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7137933333333334}, {"subject#": 31, "total_UPDRS": 29.559146153846154, "sex": 0, "feature": "DFA", "mean_feature_value": 0.785955923076923}, {"subject#": 32, "total_UPDRS": 13.038624752475249, "sex": 1, "feature": "DFA", "mean_feature_value": 0.606769801980198}, {"subject#": 33, "total_UPDRS": 30.46006666666667, "sex": 1, "feature": "DFA", "mean_feature_value": 0.5605408148148149}, {"subject#": 34, "total_UPDRS": 32.31774534161491, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7231709316770186}, {"subject#": 35, "total_UPDRS": 54.2531090909091, "sex": 0, "feature": "DFA", "mean_feature_value": 0.7280647272727273}, {"subject#": 36, "total_UPDRS": 30.42368992248062, "sex": 1, "feature": "DFA", "mean_feature_value": 0.6017970542635659}, {"subject#": 37, "total_UPDRS": 41.6163, "sex": 1, "feature": "DFA", "mean_feature_value": 0.5992347142857143}, {"subject#": 38, "total_UPDRS": 26.808973154362416, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6275611409395973}, {"subject#": 39, "total_UPDRS": 40.10299300699301, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6104376923076923}, {"subject#": 40, "total_UPDRS": 25.95357042253521, "sex": 1, "feature": "DFA", "mean_feature_value": 0.6152392957746479}, {"subject#": 41, "total_UPDRS": 42.601660606060605, "sex": 1, "feature": "DFA", "mean_feature_value": 0.6843632727272727}, {"subject#": 42, "total_UPDRS": 33.23603333333333, "sex": 0, "feature": "DFA", "mean_feature_value": 0.6025573333333334}, {"subject#": 1, "total_UPDRS": 40.73320134228188, "sex": 0, "feature": "PPE", "mean_feature_value": 0.19575741610738254}, {"subject#": 2, "total_UPDRS": 16.284013793103448, "sex": 0, "feature": "PPE", "mean_feature_value": 0.22595310344827585}, {"subject#": 3, "total_UPDRS": 33.359701388888894, "sex": 0, "feature": "PPE", "mean_feature_value": 0.15313575000000001}, {"subject#": 4, "total_UPDRS": 23.587321167883214, "sex": 0, "feature": "PPE", "mean_feature_value": 0.2000133576642336}, {"subject#": 5, "total_UPDRS": 41.85398717948718, "sex": 0, "feature": "PPE", "mean_feature_value": 0.22595534615384616}, {"subject#": 6, "total_UPDRS": 41.33792948717949, "sex": 0, "feature": "PPE", "mean_feature_value": 0.22557679487179486}, {"subject#": 7, "total_UPDRS": 23.0688198757764, "sex": 0, "feature": "PPE", "mean_feature_value": 0.24263285714285715}, {"subject#": 8, "total_UPDRS": 25.88702, "sex": 1, "feature": "PPE", "mean_feature_value": 0.19475596666666667}, {"subject#": 9, "total_UPDRS": 25.076730263157895, "sex": 0, "feature": "PPE", "mean_feature_value": 0.34593401315789474}, {"subject#": 10, "total_UPDRS": 19.854675675675676, "sex": 0, "feature": "PPE", "mean_feature_value": 0.2085504864864865}, {"subject#": 11, "total_UPDRS": 22.86285507246377, "sex": 0, "feature": "PPE", "mean_feature_value": 0.16270772463768116}, {"subject#": 12, "total_UPDRS": 24.141766355140184, "sex": 0, "feature": "PPE", "mean_feature_value": 0.20651196261682242}, {"subject#": 13, "total_UPDRS": 27.835839285714286, "sex": 1, "feature": "PPE", "mean_feature_value": 0.17653891964285714}, {"subject#": 14, "total_UPDRS": 18.016573529411765, "sex": 1, "feature": "PPE", "mean_feature_value": 0.14080238235294118}, {"subject#": 15, "total_UPDRS": 19.880881118881117, "sex": 0, "feature": "PPE", "mean_feature_value": 0.11020951748251749}, {"subject#": 16, "total_UPDRS": 18.555108695652173, "sex": 0, "feature": "PPE", "mean_feature_value": 0.25965760869565213}, {"subject#": 17, "total_UPDRS": 31.938069444444448, "sex": 1, "feature": "PPE", "mean_feature_value": 0.11760187500000001}, {"subject#": 18, "total_UPDRS": 7.300970634920635, "sex": 0, "feature": "PPE", "mean_feature_value": 0.166695373015873}, {"subject#": 19, "total_UPDRS": 26.162054263565892, "sex": 0, "feature": "PPE", "mean_feature_value": 0.32398899224806205}, {"subject#": 20, "total_UPDRS": 16.93094776119403, "sex": 0, "feature": "PPE", "mean_feature_value": 0.22535231343283582}, {"subject#": 21, "total_UPDRS": 40.14026016260163, "sex": 0, "feature": "PPE", "mean_feature_value": 0.23153926829268293}, {"subject#": 22, "total_UPDRS": 10.96509375, "sex": 1, "feature": "PPE", "mean_feature_value": 0.11011896428571429}, {"subject#": 23, "total_UPDRS": 25.461260869565216, "sex": 1, "feature": "PPE", "mean_feature_value": 0.1615226231884058}, {"subject#": 24, "total_UPDRS": 18.275608974358974, "sex": 0, "feature": "PPE", "mean_feature_value": 0.2377779487179487}, {"subject#": 25, "total_UPDRS": 48.64142361111111, "sex": 0, "feature": "PPE", "mean_feature_value": 0.22505033333333335}, {"subject#": 26, "total_UPDRS": 31.332246153846153, "sex": 0, "feature": "PPE", "mean_feature_value": 0.29711853846153846}, {"subject#": 27, "total_UPDRS": 15.433992248062017, "sex": 1, "feature": "PPE", "mean_feature_value": 0.19687716279069767}, {"subject#": 28, "total_UPDRS": 34.88738805970149, "sex": 1, "feature": "PPE", "mean_feature_value": 0.23244835820895524}, {"subject#": 29, "total_UPDRS": 31.5055, "sex": 0, "feature": "PPE", "mean_feature_value": 0.18940219047619047}, {"subject#": 30, "total_UPDRS": 36.9028253968254, "sex": 0, "feature": "PPE", "mean_feature_value": 0.18653149206349207}, {"subject#": 31, "total_UPDRS": 29.559146153846154, "sex": 0, "feature": "PPE", "mean_feature_value": 0.3506029230769231}, {"subject#": 32, "total_UPDRS": 13.038624752475249, "sex": 1, "feature": "PPE", "mean_feature_value": 0.15766282178217822}, {"subject#": 33, "total_UPDRS": 30.46006666666667, "sex": 1, "feature": "PPE", "mean_feature_value": 0.2556119259259259}, {"subject#": 34, "total_UPDRS": 32.31774534161491, "sex": 0, "feature": "PPE", "mean_feature_value": 0.2314982608695652}, {"subject#": 35, "total_UPDRS": 54.2531090909091, "sex": 0, "feature": "PPE", "mean_feature_value": 0.27436727272727274}, {"subject#": 36, "total_UPDRS": 30.42368992248062, "sex": 1, "feature": "PPE", "mean_feature_value": 0.4124594573643411}, {"subject#": 37, "total_UPDRS": 41.6163, "sex": 1, "feature": "PPE", "mean_feature_value": 0.1444389857142857}, {"subject#": 38, "total_UPDRS": 26.808973154362416, "sex": 0, "feature": "PPE", "mean_feature_value": 0.23488577181208053}, {"subject#": 39, "total_UPDRS": 40.10299300699301, "sex": 0, "feature": "PPE", "mean_feature_value": 0.2018562027972028}, {"subject#": 40, "total_UPDRS": 25.95357042253521, "sex": 1, "feature": "PPE", "mean_feature_value": 0.2119862676056338}, {"subject#": 41, "total_UPDRS": 42.601660606060605, "sex": 1, "feature": "PPE", "mean_feature_value": 0.33193969696969694}, {"subject#": 42, "total_UPDRS": 33.23603333333333, "sex": 0, "feature": "PPE", "mean_feature_value": 0.18487314666666668}]}}, {"mode": "vega-lite"});
+</script>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
